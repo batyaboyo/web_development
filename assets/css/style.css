@@ -3,14 +3,14 @@
 ====================================== */
 :root {
     /* Primary Colors */
-    --primary-color: #217c4e;
+    --primary-color: #228b22;
     --primary-dark: #1a6341;
-    --primary-light: #45a573;
+    --primary-light: #0bf07a;
     
     /* Secondary Colors */
-    --secondary-color: #f5c042;
-    --secondary-dark: #e2a812;
-    --secondary-light: #f8d06d;
+    --secondary-color: #ff5e0e;
+    --secondary-dark: #dd571c;
+    --secondary-light: #ec9706;
     
     /* Neutral Colors */
     --dark-color: #333333;
@@ -272,7 +272,7 @@ header {
 }
 
 .logo img {
-    height: 60px;
+    height: 70px;
 }
 
 .desktop-nav ul {
@@ -422,15 +422,15 @@ header {
    Hero Section
 ====================================== */
 .hero {
-    height: 80vh;
-    background-image: url('../images/casa9.jpg');
+    height: 85vh;
+    background-image: url('../images/casa10.jpg');
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
     position: relative;
     display: flex;
     align-items: center;
-    padding-top: 80px;
+    padding-top: 60px;
 }
 
 .hero::before {
