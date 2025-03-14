@@ -1,0 +1,275 @@
+/* assets/css/responsive.css */
+/* ============================================================
+   Responsive Styles
+   ============================================================ */
+
+/* Large Devices (Desktops, less than 1200px) */
+@media (max-width: 1199.98px) {
+    /* Container */
+    .container {
+        max-width: 992px;
+    }
+    
+    /* Features Grid */
+    .features-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: var(--space-lg);
+    }
+    
+    /* Team Grid */
+    .team-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    /* Applications Grid */
+    .applications-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    /* Contact Info Grid */
+    .contact-info-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Medium Devices (Tablets, less than 992px) */
+@media (max-width: 991.98px) {
+    /* Container */
+    .container {
+        max-width: 768px;
+    }
+    
+    /* Typography */
+    h1 {
+        font-size: 2.25rem;
+    }
+    
+    h2 {
+        font-size: 1.75rem;
+    }
+    
+    /* Header */
+    .main-nav {
+        display: none;
+    }
+    
+    .mobile-menu-btn {
+        display: flex;
+    }
+    
+    /* Hero Section */
+    .hero {
+        padding: 8rem 0 4rem;
+    }
+    
+    .hero-content h1 {
+        font-size: 2.25rem;
+    }
+    
+    /* About Content */
+    .about-content {
+        flex-direction: column;
+        gap: var(--space-lg);
+    }
+    
+    /* Product Cards */
+    .product-cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    /* Story Content */
+    .story-content {
+        flex-direction: column;
+        gap: var(--space-lg);
+    }
+    
+    /* Quality Content */
+    .quality-content {
+        flex-direction: column;
+        gap: var(--space-lg);
+    }
+    
+    /* Footer Content */
+    .footer-content {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    /* Gallery Container */
+    .gallery-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Small Devices (Landscape Phones, less than 768px) */
+@media (max-width: 767.98px) {
+    /* Container */
+    .container {
+        max-width: 100%;
+    }
+    
+    /* Typography */
+    h1 {
+        font-size: 2rem;
+    }
+    
+    h2 {
+        font-size: 1.5rem;
+    }
+    
+    /* CTA Buttons */
+    .cta-buttons {
+        flex-direction: column;
+        gap: var(--space-sm);
+    }
+    
+    /* Product Cards */
+    .product-cards {
+        grid-template-columns: 1fr;
+    }
+    
+    /* Features Grid */
+    .features-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    /* Testimonial Controls */
+    .testimonial-controls {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: var(--space-sm);
+    }
+    
+    /* Newsletter Form */
+    .newsletter-form {
+        flex-direction: column;
+    }
+    
+    /* Mission Vision Content */
+    .mission-vision-content {
+        grid-template-columns: 1fr;
+    }
+    
+    /* Values Grid */
+    .values-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    /* Team Grid */
+    .team-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    /* Timeline */
+    .timeline::before {
+        left: 30px;
+    }
+    
+    .timeline-date {
+        left: 30px;
+        transform: translateX(-50%);
+    }
+    
+    .timeline-content {
+        width: calc(100% - 60px);
+        margin-left: 60px !important;
+    }
+    
+    .timeline-item:nth-child(odd) .timeline-content::before,
+    .timeline-item:nth-child(even) .timeline-content::before {
+        left: -20px;
+    }
+    
+    /* Contact Form */
+    .contact-form .form-row {
+        grid-template-columns: 1fr;
+    }
+    
+    /* Contact Info Grid */
+    .contact-info-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    /* Products Grid */
+    .products-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    /* Applications Grid */
+    .applications-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    /* Gallery Container */
+    .gallery-container {
+        grid-template-columns: 1fr;
+    }
+    
+    /* Video Grid */
+    .video-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    /* Footer Content */
+    .footer-content {
+        grid-template-columns: 1fr;
+    }
+    
+    .footer-bottom {
+        flex-direction: column;
+        gap: var(--space-md);
+        text-align: center;
+    }
+    
+    .footer-legal {
+        justify-content: center;
+    }
+}
+
+/* Extra Small Devices (Portrait Phones, less than 576px) */
+@media (max-width: 575.98px) {
+    /* Typography */
+    h1 {
+        font-size: 1.75rem;
+    }
+    
+    h2 {
+        font-size: 1.375rem;
+    }
+    
+    /* Hero Section */
+    .hero-content h1 {
+        font-size: 1.75rem;
+    }
+    
+    .hero-content p {
+        font-size: 1rem;
+    }
+    
+    /* Filter Buttons */
+    .filter-buttons {
+        flex-wrap: wrap;
+    }
+    
+    /* Filter Container */
+    .filter-container {
+        gap: var(--space-sm);
+    }
+    
+    /* FAQ Question */
+    .faq-question h3 {
+        font-size: 1rem;
+    }
+    
+    /* Map Container */
+    .map-container {
+        height: 300px;
+    }
+    
+    /* Back to Top Button */
+    #back-to-top {
+        width: 40px;
+        height: 40px;
+        right: 20px;
+        bottom: 20px;
+    }
+}
