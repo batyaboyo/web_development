@@ -3,23 +3,25 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Services - bXbTech</title>
+    <title>Our Services - bXbTech</title>
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 </head>
 <body>
-    <div class="noise-overlay"></div>
+    <div class="cursor"></div>
+    <div class="cursor-follower"></div>
+    
     <header>
-        <nav class="navbar">
-            <div class="logo">
-                <span class="logo-text">bXb<span class="highlight">Tech</span></span>
+        <div class="logo">
+            <span class="logo-text">bXb<span class="accent">Tech</span></span>
+        </div>
+        <nav>
+            <div class="menu-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
             </div>
-            <div class="menu-toggle" id="mobile-menu">
-                <span class="bar"></span>
-                <span class="bar"></span>
-                <span class="bar"></span>
-            </div>
-            <ul class="nav-menu">
+            <ul class="nav-links">
                 <li><a href="index.html">Home</a></li>
                 <li><a href="about.html">About</a></li>
                 <li><a href="services.html" class="active">Services</a></li>
@@ -29,250 +31,268 @@
     </header>
 
     <main>
-        <section class="page-banner">
-            <div class="banner-content">
-                <h1>Our <span class="gradient-text">Services</span></h1>
-                <p>Innovative solutions for Uganda's digital future</p>
+        <section class="page-header">
+            <h1>Our <span class="gradient-text">Services</span></h1>
+            <p>Innovative technology solutions tailored for Uganda's unique context</p>
+        </section>
+
+        <section class="services-nav">
+            <div class="services-tabs">
+                <button class="tab-btn active" data-target="fintech">Fintech</button>
+                <button class="tab-btn" data-target="agtech">Agtech</button>
+                <button class="tab-btn" data-target="edtech">Edtech</button>
+                <button class="tab-btn" data-target="healthtech">Healthtech</button>
             </div>
         </section>
 
-        <section class="services-intro">
-            <div class="services-content">
-                <h2>Transforming <span class="gradient-text">Uganda</span> Through Technology</h2>
-                <p>At bXbTech, we develop cutting-edge solutions tailored to the unique challenges and opportunities in Uganda. Our services span across key sectors including finance, agriculture, healthcare, and education, bringing innovative technology to enhance efficiency, accessibility, and growth.</p>
-            </div>
-        </section>
-
-        <section id="fintech" class="service-category">
-            <div class="service-header">
-                <div class="service-icon">
-                    <i class="fas fa-wallet"></i>
-                </div>
-                <h2>FinTech <span class="gradient-text">Solutions</span></h2>
-            </div>
-            <div class="service-details">
-                <div class="service-description">
-                    <p>Our financial technology solutions bridge the gap between traditional banking and digital innovation, focusing on accessibility, security, and financial inclusion.</p>
-                    <ul class="service-list">
-                        <li>
-                            <h3>Secure Mobile Payment Platform</h3>
-                            <p>A robust payment system that integrates with existing mobile money services while adding enhanced security features and user-friendly interfaces.</p>
-                        </li>
-                        <li>
+        <section id="fintech" class="service-section active">
+            <div class="service-content">
+                <div class="service-details">
+                    <h2>Fintech Solutions</h2>
+                    <p>Our fintech solutions are designed to improve financial inclusion and provide secure, accessible financial services to all Ugandans.</p>
+                    
+                    <div class="service-feature">
+                        <div class="feature-icon"><i class="fas fa-mobile-alt"></i></div>
+                        <div class="feature-content">
+                            <h3>Secure Mobile Payments</h3>
+                            <p>Our mobile payment platform integrates with existing services like MTN Mobile Money and Airtel Money while adding enhanced security features to build trust and increase adoption.</p>
+                            <ul class="feature-benefits">
+                                <li>Biometric authentication for enhanced security</li>
+                                <li>Offline transaction capability for areas with limited connectivity</li>
+                                <li>Low transaction fees to encourage adoption</li>
+                                <li>Simple user interface designed for varying levels of digital literacy</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="service-feature">
+                        <div class="feature-icon"><i class="fas fa-hand-holding-usd"></i></div>
+                        <div class="feature-content">
                             <h3>Micro-lending Platform</h3>
-                            <p>Connects small businesses and entrepreneurs with lenders, providing access to capital with transparent terms and flexible repayment options.</p>
-                        </li>
-                        <li>
-                            <h3>Financial Management Tools</h3>
-                            <p>Digital tools that help individuals and businesses track expenses, manage budgets, and make informed financial decisions.</p>
-                        </li>
-                    </ul>
+                            <p>Our micro-lending solution connects lenders with borrowers, offering small loans to entrepreneurs and individuals who may not have access to traditional banking services.</p>
+                            <ul class="feature-benefits">
+                                <li>Alternative credit scoring using non-traditional data points</li>
+                                <li>Transparent terms and conditions in local languages</li>
+                                <li>Financial literacy resources integrated into the platform</li>
+                                <li>Direct disbursement to mobile money accounts</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <a href="contact.html" class="btn btn-primary">Discuss Your Fintech Needs</a>
                 </div>
-                <div class="service-image">
-                    <div class="image-placeholder fintech-image"></div>
+                <div class="service-image fintech-image">
+                    <div class="image-overlay"></div>
+                </div>
+            </div>
+            
+            <div class="service-case-studies">
+                <h3>Success Stories</h3>
+                <div class="case-study">
+                    <div class="case-study-content">
+                        <h4>Kampala Market Vendors Association</h4>
+                        <p>Implemented our secure mobile payment solution across 200+ market stalls, resulting in a 40% increase in digital transactions and reduced cash handling risks.</p>
+                    </div>
+                </div>
+                <div class="case-study">
+                    <div class="case-study-content">
+                        <h4>Women's Entrepreneurship Initiative</h4>
+                        <p>Our micro-lending platform provided over 1,000 women entrepreneurs with access to small business loans, with a 95% repayment rate and documented business growth.</p>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <section id="agtech" class="service-category">
-            <div class="service-header">
-                <div class="service-icon">
-                    <i class="fas fa-seedling"></i>
+        <section id="agtech" class="service-section">
+            <div class="service-content">
+                <div class="service-details">
+                    <h2>Agtech Solutions</h2>
+                    <p>Our agricultural technology solutions help Ugandan farmers optimize their yields, access markets, and manage resources more efficiently.</p>
+                    
+                    <div class="service-feature">
+                        <div class="feature-icon"><i class="fas fa-seedling"></i></div>
+                        <div class="feature-content">
+                            <h3>Precision Farming Platform</h3>
+                            <p>Our AI-powered platform uses data analytics and IoT sensors to help farmers optimize their crop yields, manage resources efficiently, and access critical market information.</p>
+                            <ul class="feature-benefits">
+                                <li>Soil analysis and crop recommendation system</li>
+                                <li>Weather forecasting tailored to micro-regions</li>
+                                <li>Pest and disease identification through mobile camera</li>
+                                <li>Low-cost IoT sensors for soil moisture and temperature</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="service-feature">
+                        <div class="feature-icon"><i class="fas fa-truck"></i></div>
+                        <div class="feature-content">
+                            <h3>Agricultural Supply Chain Management</h3>
+                            <p>Our platform connects farmers directly with buyers, streamlining the supply chain, reducing post-harvest losses, and ensuring fair prices for farmers.</p>
+                            <ul class="feature-benefits">
+                                <li>Direct marketplace connecting farmers and buyers</li>
+                                <li>Transparent pricing information across different markets</li>
+                                <li>Logistics coordination for product transport</li>
+                                <li>Quality verification system to build buyer trust</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <a href="contact.html" class="btn btn-primary">Discuss Your Agtech Needs</a>
                 </div>
-                <h2>AgTech <span class="gradient-text">Innovations</span></h2>
+                <div class="service-image agtech-image">
+                    <div class="image-overlay"></div>
+                </div>
             </div>
-            <div class="service-details reverse">
-                <div class="service-image">
-                    <div class="image-placeholder agtech-image"></div>
+            
+            <div class="service-case-studies">
+                <h3>Success Stories</h3>
+                <div class="case-study">
+                    <div class="case-study-content">
+                        <h4>Eastern Uganda Farmers Cooperative</h4>
+                        <p>Implementation of our supply chain platform connected 5,000+ farmers directly to buyers, increasing farmer income by 30% and reducing post-harvest losses by 40%.</p>
+                    </div>
                 </div>
-                <div class="service-description">
-                    <p>Our agricultural technology solutions empower farmers with data, connections, and tools to improve productivity and access better markets.</p>
-                    <ul class="service-list">
-                        <li>
-                            <h3>AI-Powered Farming Assistant</h3>
-                            <p>Using artificial intelligence to provide personalized guidance on crop management, pest control, and optimal harvesting times.</p>
-                        </li>
-                        <li>
-                            <h3>Supply Chain Management</h3>
-                            <p>Digital platform connecting farmers directly with buyers, reducing middlemen and increasing farmer profits while ensuring product traceability.</p>
-                        </li>
-                        <li>
-                            <h3>Weather and Climate Monitoring</h3>
-                            <p>Real-time weather data and predictive analytics to help farmers make informed decisions and mitigate climate risks.</p>
-                        </li>
-                    </ul>
+                <div class="case-study">
+                    <div class="case-study-content">
+                        <h4>Coffee Growers Association</h4>
+                        <p>Our precision farming tools helped coffee farmers increase yields by 25% while reducing water usage by 30%, leading to more sustainable and profitable operations.</p>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <section id="healthtech" class="service-category">
-            <div class="service-header">
-                <div class="service-icon">
-                    <i class="fas fa-stethoscope"></i>
+        <section id="edtech" class="service-section">
+            <div class="service-content">
+                <div class="service-details">
+                    <h2>Edtech Solutions</h2>
+                    <p>Our educational technology platforms make quality learning resources accessible to all Ugandans, bridging the digital divide and developing critical skills.</p>
+                    
+                    <div class="service-feature">
+                        <div class="feature-icon"><i class="fas fa-laptop"></i></div>
+                        <div class="feature-content">
+                            <h3>Online Learning Platform</h3>
+                            <p>Our platform provides access to quality educational resources, online courses, and tutoring services for students at all levels of education.</p>
+                            <ul class="feature-benefits">
+                                <li>Content aligned with Ugandan curriculum standards</li>
+                                <li>Offline access capabilities for areas with limited connectivity</li>
+                                <li>Interactive learning tools and assessments</li>
+                                <li>Virtual tutoring connecting students with qualified teachers</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="service-feature">
+                        <div class="feature-icon"><i class="fas fa-tools"></i></div>
+                        <div class="feature-content">
+                            <h3>Skills Development Platform</h3>
+                            <p>Our vocational training and skills development platform focuses on in-demand skills for Uganda's growing economy, targeting youth and career-changers.</p>
+                            <ul class="feature-benefits">
+                                <li>Practical courses in software development, cybersecurity, and data science</li>
+                                <li>Business skills training for entrepreneurs</li>
+                                <li>Certification programs recognized by local employers</li>
+                                <li>Mentorship connections with industry professionals</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <a href="contact.html" class="btn btn-primary">Discuss Your Edtech Needs</a>
                 </div>
-                <h2>HealthTech <span class="gradient-text">Platforms</span></h2>
+                <div class="service-image edtech-image">
+                    <div class="image-overlay"></div>
+                </div>
             </div>
-            <div class="service-details">
-                <div class="service-description">
-                    <p>Our healthcare technology solutions expand access to quality healthcare services, particularly in underserved and rural areas.</p>
-                    <ul class="service-list">
-                        <li>
+            
+            <div class="service-case-studies">
+                <h3>Success Stories</h3>
+                <div class="case-study">
+                    <div class="case-study-content">
+                        <h4>National Secondary Schools Program</h4>
+                        <p>Our online learning platform has been implemented in 50+ secondary schools, improving student performance in STEM subjects by an average of 35%.</p>
+                    </div>
+                </div>
+                <div class="case-study">
+                    <div class="case-study-content">
+                        <h4>Youth Employment Initiative</h4>
+                        <p>Over 2,000 youth have completed our skills development courses, with 75% securing employment or starting businesses within six months of completion.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="healthtech" class="service-section">
+            <div class="service-content">
+                <div class="service-details">
+                    <h2>Healthtech Solutions</h2>
+                    <p>Our healthcare technology solutions improve access to quality healthcare services, especially in underserved areas of Uganda.</p>
+                    
+                    <div class="service-feature">
+                        <div class="feature-icon"><i class="fas fa-stethoscope"></i></div>
+                        <div class="feature-content">
                             <h3>Telemedicine Platform</h3>
-                            <p>Connects patients with healthcare providers remotely, featuring video consultations, secure messaging, and prescription management.</p>
-                        </li>
-                        <li>
-                            <h3>Health Information Management</h3>
-                            <p>Comprehensive system for healthcare facilities to manage patient records, inventory, and administrative tasks digitally.</p>
-                        </li>
-                        <li>
-                            <h3>Community Health Monitoring</h3>
-                            <p>Mobile tools for community health workers to collect data, monitor patient progress, and coordinate care in remote areas.</p>
-                        </li>
-                    </ul>
+                            <p>Our platform connects patients with healthcare providers remotely, bringing quality healthcare to underserved communities across Uganda.</p>
+                            <ul class="feature-benefits">
+                                <li>Video consultations with qualified healthcare professionals</li>
+                                <li>Works on basic smartphones and feature phones with USSD fallback</li>
+                                <li>Integration with local pharmacies for medication delivery</li>
+                                <li>Patient health tracking and reminder system</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="service-feature">
+                        <div class="feature-icon"><i class="fas fa-database"></i></div>
+                        <div class="feature-content">
+                            <h3>Health Information Management System</h3>
+                            <p>Our system helps healthcare providers manage patient records, track inventory, and improve overall operational efficiency.</p>
+                            <ul class="feature-benefits">
+                                <li>Electronic medical records accessible across healthcare facilities</li>
+                                <li>Inventory management to prevent stockouts of essential medicines</li>
+                                <li>Data analytics for health trend monitoring and resource allocation</li>
+                                <li>Works offline with synchronization when connectivity is available</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <a href="contact.html" class="btn btn-primary">Discuss Your Healthtech Needs</a>
                 </div>
-                <div class="service-image">
-                    <div class="image-placeholder healthtech-image"></div>
+                <div class="service-image healthtech-image">
+                    <div class="image-overlay"></div>
                 </div>
             </div>
-        </section>
-
-        <section id="edtech" class="service-category">
-            <div class="service-header">
-                <div class="service-icon">
-                    <i class="fas fa-graduation-cap"></i>
-                </div>
-                <h2>EdTech <span class="gradient-text">Services</span></h2>
-            </div>
-            <div class="service-details reverse">
-                <div class="service-image">
-                    <div class="image-placeholder edtech-image"></div>
-                </div>
-                <div class="service-description">
-                    <p>Our educational technology solutions democratize access to quality education and skills development for learners of all ages.</p>
-                    <ul class="service-list">
-                        <li>
-                            <h3>Digital Learning Platform</h3>
-                            <p>Comprehensive online learning environment with courses aligned to national curriculum standards, accessible on multiple devices.</p>
-                        </li>
-                        <li>
-                            <h3>Skills Development Programs</h3>
-                            <p>Vocational and technical training focused on in-demand digital skills like software development, data analysis, and cybersecurity.</p>
-                        </li>
-                        <li>
-                            <h3>Educational Management Systems</h3>
-                            <p>Tools for schools and educational institutions to manage student records, track performance, and streamline administrative processes.</p>
-                        </li>
-                    </ul>
-                </div>
-            </div>
-        </section>
-
-        <section class="development-process">
-            <h2 class="section-title">Our Development <span class="gradient-text">Process</span></h2>
-            <div class="process-steps">
-                <div class="process-step">
-                    <div class="step-number">1</div>
-                    <div class="step-content">
-                        <h3>Discovery</h3>
-                        <p>We thoroughly understand your needs, challenges, and objectives through comprehensive stakeholder consultation.</p>
+            
+            <div class="service-case-studies">
+                <h3>Success Stories</h3>
+                <div class="case-study">
+                    <div class="case-study-content">
+                        <h4>Community Health Initiative Uganda</h4>
+                        <p>Our telemedicine platform has enabled 15,000+ remote consultations in rural areas, reducing patient travel time by an average of 5 hours per consultation.</p>
                     </div>
                 </div>
-                <div class="process-step">
-                    <div class="step-number">2</div>
-                    <div class="step-content">
-                        <h3>Design</h3>
-                        <p>Our team creates user-centered designs focused on accessibility, usability, and cultural relevance.</p>
-                    </div>
-                </div>
-                <div class="process-step">
-                    <div class="step-number">3</div>
-                    <div class="step-content">
-                        <h3>Development</h3>
-                        <p>We build robust, scalable solutions using agile methodologies and cutting-edge technologies.</p>
-                    </div>
-                </div>
-                <div class="process-step">
-                    <div class="step-number">4</div>
-                    <div class="step-content">
-                        <h3>Testing</h3>
-                        <p>Rigorous quality assurance ensures our solutions work flawlessly across all intended environments.</p>
-                    </div>
-                </div>
-                <div class="process-step">
-                    <div class="step-number">5</div>
-                    <div class="step-content">
-                        <h3>Deployment</h3>
-                        <p>We carefully roll out solutions with comprehensive training and support.</p>
-                    </div>
-                </div>
-                <div class="process-step">
-                    <div class="step-number">6</div>
-                    <div class="step-content">
-                        <h3>Ongoing Support</h3>
-                        <p>Our relationship continues with maintenance, updates, and continuous improvement.</p>
+                <div class="case-study">
+                    <div class="case-study-content">
+                        <h4>District Health Network</h4>
+                        <p>Implementation of our health information system across 12 facilities has reduced medication stockouts by 80% and improved patient record accuracy by 65%.</p>
                     </div>
                 </div>
             </div>
         </section>
 
-        <section class="technology-stack">
-            <h2 class="section-title">Our Technology <span class="gradient-text">Stack</span></h2>
-            <div class="tech-categories">
-                <div class="tech-category">
-                    <h3>Frontend</h3>
-                    <ul class="tech-list">
-                        <li>React / React Native</li>
-                        <li>Vue.js</li>
-                        <li>Progressive Web Apps</li>
-                        <li>USSD Interfaces</li>
-                    </ul>
-                </div>
-                <div class="tech-category">
-                    <h3>Backend</h3>
-                    <ul class="tech-list">
-                        <li>Node.js</li>
-                        <li>Python (Django/Flask)</li>
-                        <li>Java Spring Boot</li>
-                        <li>PHP Laravel</li>
-                    </ul>
-                </div>
-                <div class="tech-category">
-                    <h3>Data & AI</h3>
-                    <ul class="tech-list">
-                        <li>TensorFlow</li>
-                        <li>PyTorch</li>
-                        <li>MongoDB</li>
-                        <li>PostgreSQL</li>
-                    </ul>
-                </div>
-                <div class="tech-category">
-                    <h3>Cloud & Infrastructure</h3>
-                    <ul class="tech-list">
-                        <li>AWS</li>
-                        <li>Google Cloud</li>
-                        <li>Microsoft Azure</li>
-                        <li>Docker & Kubernetes</li>
-                    </ul>
-                </div>
-            </div>
-        </section>
-
-        <section class="cta-section">
+        <section class="contact-cta">
             <div class="cta-content">
-                <h2>Ready to Transform Your Business?</h2>
-                <p>Let's discuss how our technology solutions can address your specific challenges.</p>
-                <a href="contact.html" class="btn primary-btn">Contact Us Today</a>
+                <h2>Ready to transform your operations with our technology?</h2>
+                <p>Contact us today to discuss how our solutions can address your specific needs.</p>
+                <a href="contact.html" class="btn btn-primary">Get in Touch</a>
             </div>
         </section>
     </main>
 
     <footer>
-        <div class="footer-content">
-            <div class="footer-column">
+        <div class="footer-container">
+            <div class="footer-col">
                 <div class="logo">
-                    <span class="logo-text">bXb<span class="highlight">Tech</span></span>
+                    <span class="logo-text">bXb<span class="accent">Tech</span></span>
                 </div>
-                <p>Pioneering digital solutions for Uganda's future.</p>
+                <p>Innovative technology solutions designed for Uganda's unique challenges and opportunities.</p>
                 <div class="social-links">
                     <a href="#"><i class="fab fa-twitter"></i></a>
                     <a href="#"><i class="fab fa-facebook"></i></a>
@@ -280,7 +300,7 @@
                     <a href="#"><i class="fab fa-instagram"></i></a>
                 </div>
             </div>
-            <div class="footer-column">
+            <div class="footer-col">
                 <h3>Quick Links</h3>
                 <ul>
                     <li><a href="index.html">Home</a></li>
@@ -289,23 +309,23 @@
                     <li><a href="contact.html">Contact</a></li>
                 </ul>
             </div>
-            <div class="footer-column">
-                <h3>Our Services</h3>
+            <div class="footer-col">
+                <h3>Our Solutions</h3>
                 <ul>
-                    <li><a href="services.html#fintech">FinTech Solutions</a></li>
-                    <li><a href="services.html#agtech">AgTech Innovations</a></li>
-                    <li><a href="services.html#healthtech">HealthTech Platforms</a></li>
-                    <li><a href="services.html#edtech">EdTech Services</a></li>
+                    <li><a href="services.html#fintech">Fintech Solutions</a></li>
+                    <li><a href="services.html#agtech">Agtech Platforms</a></li>
+                    <li><a href="services.html#edtech">Edtech Services</a></li>
+                    <li><a href="services.html#healthtech">Healthtech Systems</a></li>
                 </ul>
             </div>
-            <div class="footer-column">
+            <div class="footer-col">
                 <h3>Contact Us</h3>
-                <p><i class="fas fa-map-marker-alt"></i> Innovation Hub, Kampala, Uganda</p>
-                <p><i class="fas fa-phone"></i> +256 700 000000</p>
+                <p><i class="fas fa-map-marker-alt"></i> Innovation Hub, Plot 23, Kampala Road, Kampala, Uganda</p>
+                <p><i class="fas fa-phone"></i> +256 700 000 000</p>
                 <p><i class="fas fa-envelope"></i> info@bxbtech.com</p>
             </div>
         </div>
-        <div class="footer-bottom">
+        <div class="copyright">
             <p>&copy; 2025 bXbTech. All rights reserved.</p>
         </div>
     </footer>
