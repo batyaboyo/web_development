@@ -3,225 +3,484 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Our Solutions - bXbTech</title>
+    <title>Services - bXbTech</title>
     <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
+    <div class="particles-container" id="particles"></div>
+    
     <header>
-        <div class="logo">
-            <h1>bXb<span>Tech</span></h1>
-        </div>
-        <nav>
-            <div class="hamburger-menu">
-                <div class="bar"></div>
-                <div class="bar"></div>
-                <div class="bar"></div>
+        <div class="container">
+            <div class="logo">
+                <span>bXb</span>Tech
             </div>
-            <ul class="nav-links">
-                <li><a href="index.html">Home</a></li>
-                <li><a href="about.html">About</a></li>
-                <li><a href="services.html" class="active">Solutions</a></li>
-                <li><a href="contact.html">Contact</a></li>
-            </ul>
-        </nav>
+            <nav>
+                <button class="mobile-menu-btn">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </button>
+                <ul class="nav-menu">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="services.html" class="active">Services</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
     </header>
 
     <main>
         <section class="page-header">
-            <h1>Our <span class="highlight">Solutions</span></h1>
-            <p>Innovative technology tailored for Uganda's unique challenges</p>
+            <div class="container">
+                <h1>Our <span class="gradient-text">Services</span></h1>
+                <p>Technology solutions designed for Uganda's unique challenges and opportunities</p>
+            </div>
         </section>
 
-        <section id="fintech" class="service-section">
-            <div class="service-content">
-                <div class="service-text">
-                    <h2>FinTech <span class="highlight">Solutions</span></h2>
-                    <p>Empowering financial inclusion across Uganda with secure, accessible technology.</p>
-                    <div class="service-features">
-                        <div class="feature">
-                            <div class="feature-icon"><i class="fas fa-shield-alt"></i></div>
-                            <div class="feature-text">
-                                <h3>SecurePay</h3>
-                                <p>Enhanced mobile payment platform with biometric security, built on existing mobile money infrastructure for widespread accessibility.</p>
-                            </div>
-                        </div>
-                        <div class="feature">
-                            <div class="feature-icon"><i class="fas fa-coins"></i></div>
-                            <div class="feature-text">
-                                <h3>MicroFund</h3>
-                                <p>AI-powered micro-lending platform connecting lenders to entrepreneurs, with credit scoring that considers alternative data sources.</p>
-                            </div>
-                        </div>
-                    </div>
-                    <a href="contact.html" class="cta-button">Learn More</a>
-                </div>
-                <div class="service-visual">
-                    <div class="visual-element"></div>
+        <section class="service-categories">
+            <div class="container">
+                <div class="category-nav">
+                    <a href="#fintech" class="category-link active" data-target="fintech">
+                        <i class="fas fa-mobile-alt"></i>
+                        <span>Fintech</span>
+                    </a>
+                    <a href="#agtech" class="category-link" data-target="agtech">
+                        <i class="fas fa-seedling"></i>
+                        <span>Agtech</span>
+                    </a>
+                    <a href="#edtech" class="category-link" data-target="edtech">
+                        <i class="fas fa-graduation-cap"></i>
+                        <span>EdTech</span>
+                    </a>
+                    <a href="#healthtech" class="category-link" data-target="healthtech">
+                        <i class="fas fa-heartbeat"></i>
+                        <span>HealthTech</span>
+                    </a>
+                    <a href="#logistics" class="category-link" data-target="logistics">
+                        <i class="fas fa-truck"></i>
+                        <span>Logistics</span>
+                    </a>
+                    <a href="#energy" class="category-link" data-target="energy">
+                        <i class="fas fa-sun"></i>
+                        <span>Energy</span>
+                    </a>
                 </div>
             </div>
         </section>
 
-        <section id="agtech" class="service-section alt-bg">
-            <div class="service-content reverse">
-                <div class="service-visual">
-                    <div class="visual-element"></div>
-                </div>
-                <div class="service-text">
-                    <h2>AgTech <span class="highlight">Solutions</span></h2>
-                    <p>Transforming agriculture with technology that empowers farmers and optimizes production.</p>
-                    <div class="service-features">
-                        <div class="feature">
-                            <div class="feature-icon"><i class="fas fa-leaf"></i></div>
-                            <div class="feature-text">
-                                <h3>FarmPulse</h3>
-                                <p>AI-powered precision farming platform that uses IoT sensors and satellite data to provide personalized recommendations for small-scale farmers.</p>
-                            </div>
+        <section id="fintech" class="service-section active">
+            <div class="container">
+                <div class="service-content">
+                    <h2 class="section-title">Fintech <span class="gradient-text">Solutions</span></h2>
+                    <p class="service-intro">Innovative financial technology solutions designed to promote financial inclusion and empower businesses and individuals across Uganda.</p>
+                    
+                    <div class="service-grid">
+                        <div class="service-card">
+                            <div class="service-icon"><i class="fas fa-exchange-alt"></i></div>
+                            <h3>Mobile Payment Platform</h3>
+                            <p>Our enhanced mobile payment platform builds upon existing infrastructure while adding advanced security features including biometric authentication and fraud detection systems.</p>
+                            <ul class="service-features">
+                                <li>Integration with MTN Mobile Money and Airtel Money</li>
+                                <li>Multi-factor authentication for enhanced security</li>
+                                <li>Real-time transaction monitoring and analytics</li>
+                                <li>Merchant management dashboard with detailed reporting</li>
+                            </ul>
                         </div>
-                        <div class="feature">
-                            <div class="feature-icon"><i class="fas fa-exchange-alt"></i></div>
-                            <div class="feature-text">
-                                <h3>HarvestLink</h3>
-                                <p>Supply chain platform connecting farmers directly to buyers, with logistics integration and quality verification.</p>
-                            </div>
+                        <div class="service-card">
+                            <div class="service-icon"><i class="fas fa-hand-holding-usd"></i></div>
+                            <h3>Micro-lending Platform</h3>
+                            <p>A digital platform connecting lenders with borrowers, offering accessible loans to entrepreneurs and individuals without traditional banking access.</p>
+                            <ul class="service-features">
+                                <li>AI-powered credit scoring for unbanked populations</li>
+                                <li>Flexible loan terms tailored to various business needs</li>
+                                <li>Financial literacy resources and tools</li>
+                                <li>Transparent fee structure with no hidden costs</li>
+                            </ul>
+                        </div>
+                        <div class="service-card">
+                            <div class="service-icon"><i class="fas fa-chart-line"></i></div>
+                            <h3>Business Financial Tools</h3>
+                            <p>Digital finance management tools for small and medium enterprises to track expenses, manage cash flow, and make data-driven decisions.</p>
+                            <ul class="service-features">
+                                <li>Simplified accounting for non-financial professionals</li>
+                                <li>Inventory management integration</li>
+                                <li>Tax calculation and reporting assistance</li>
+                                <li>Business performance analytics and insights</li>
+                            </ul>
                         </div>
                     </div>
-                    <a href="contact.html" class="cta-button">Learn More</a>
+                </div>
+                <div class="service-cta">
+                    <h3>Looking for tailored financial technology solutions?</h3>
+                    <a href="contact.html" class="btn btn-primary">Contact Our Fintech Team</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="agtech" class="service-section">
+            <div class="container">
+                <div class="service-content">
+                    <h2 class="section-title">Agricultural <span class="gradient-text">Technology</span></h2>
+                    <p class="service-intro">Cutting-edge agricultural technologies that empower farmers with data-driven insights, market access, and resource optimization tools.</p>
+                    
+                    <div class="service-grid">
+                        <div class="service-card">
+                            <div class="service-icon"><i class="fas fa-tractor"></i></div>
+                            <h3>Precision Farming Platform</h3>
+                            <p>A comprehensive platform utilizing data analytics, AI, and IoT sensors to optimize crop yields, manage resources, and provide actionable insights to farmers.</p>
+                            <ul class="service-features">
+                                <li>Soil health monitoring and recommendations</li>
+                                <li>Weather forecasting and climate-smart advisory</li>
+                                <li>Crop disease detection and prevention guidance</li>
+                                <li>Resource management optimization tools</li>
+                            </ul>
+                        </div>
+                        <div class="service-card">
+                            <div class="service-icon"><i class="fas fa-link"></i></div>
+                            <h3>Agricultural Supply Chain</h3>
+                            <p>A digital platform connecting farmers directly with buyers, streamlining the supply chain, reducing intermediaries, and minimizing post-harvest losses.</p>
+                            <ul class="service-features">
+                                <li>Direct farmer-to-buyer marketplace</li>
+                                <li>Real-time market price information</li>
+                                <li>Quality assurance and traceability features</li>
+                                <li>Logistics coordination and optimization</li>
+                            </ul>
+                        </div>
+                        <div class="service-card">
+                            <div class="service-icon"><i class="fas fa-cow"></i></div>
+                            <h3>Livestock Management</h3>
+                            <p>AI-powered livestock management system for monitoring animal health, optimizing feed, and tracking productivity across multiple platforms.</p>
+                            <ul class="service-features">
+                                <li>Health monitoring and disease early detection</li>
+                                <li>Breeding cycle management and optimization</li>
+                                <li>Feed efficiency and nutrition analytics</li>
+                                <li>Multi-platform access (Android, iOS, SMS, USSD)</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="service-cta">
+                    <h3>Ready to transform your agricultural operations?</h3>
+                    <a href="contact.html" class="btn btn-primary">Connect With Our Agtech Team</a>
                 </div>
             </div>
         </section>
 
         <section id="edtech" class="service-section">
-            <div class="service-content">
-                <div class="service-text">
-                    <h2>EdTech <span class="highlight">Solutions</span></h2>
-                    <p>Bridging the skills gap with accessible, relevant educational technology.</p>
-                    <div class="service-features">
-                        <div class="feature">
-                            <div class="feature-icon"><i class="fas fa-laptop-code"></i></div>
-                            <div class="feature-text">
-                                <h3>SkillBridge</h3>
-                                <p>Digital skills platform offering courses in software development, data science, and digital marketing, with offline capabilities for areas with limited connectivity.</p>
-                            </div>
-                        </div>
-                        <div class="feature">
-                            <div class="feature-icon"><i class="fas fa-chalkboard-teacher"></i></div>
-                            <div class="feature-text">
-                                <h3>EduConnect</h3>
-                                <p>Accessible learning platform for primary and secondary students, with curriculum-aligned content in multiple languages.</p>
-                            </div>
-                        </div>
-                    </div>
-                    <a href="contact.html" class="cta-button">Learn More</a>
-                </div>
-                <div class="service-visual">
-                    <div class="visual-element"></div>
-                </div>
-            </div>
-        </section>
-
-        <section id="healthtech" class="service-section alt-bg">
-            <div class="service-content reverse">
-                <div class="service-visual">
-                    <div class="visual-element"></div>
-                </div>
-                <div class="service-text">
-                    <h2>HealthTech <span class="highlight">Solutions</span></h2>
-                    <p>Expanding healthcare access through innovative technology solutions.</p>
-                    <div class="service-features">
-                        <div class="feature">
-                            <div class="feature-icon"><i class="fas fa-stethoscope"></i></div>
-                            <div class="feature-text">
-                                <h3>MediConnect</h3>
-                                <p>Telemedicine platform connecting patients with healthcare providers, featuring offline capabilities and low-bandwidth options.</p>
-                            </div>
-                        </div>
-                        <div class="feature">
-                            <div class="feature-icon"><i class="fas fa-clipboard-list"></i></div>
-                            <div class="feature-text">
-                                <h3>HealthTrack</h3>
-                                <p>Health information management system for clinics and hospitals, with inventory tracking and patient record management.</p>
-                            </div>
-                        </div>
-                    </div>
-                    <a href="contact.html" class="cta-button">Learn More</a>
-                </div>
-            </div>
-        </section>
-
-        <section id="other-solutions" class="service-section">
             <div class="container">
-                <h2>Additional <span class="highlight">Solutions</span></h2>
-                <div class="other-solutions-grid">
-                    <div class="solution-box">
-                        <div class="solution-icon"><i class="fas fa-truck"></i></div>
-                        <h3>Logistics & Transportation</h3>
-                        <p>Ride-hailing and delivery services tailored for Ugandan infrastructure and needs</p>
+                <div class="service-content">
+                    <h2 class="section-title">Education <span class="gradient-text">Technology</span></h2>
+                    <p class="service-intro">Digital learning platforms and skills development programs designed to bridge educational gaps and prepare Uganda's workforce for the digital economy.</p>
+                    
+                    <div class="service-grid">
+                        <div class="service-card">
+                            <div class="service-icon"><i class="fas fa-laptop"></i></div>
+                            <h3>Online Learning Platform</h3>
+                            <p>A comprehensive digital learning platform providing access to quality educational resources, online courses, and tutoring services for students at all levels.</p>
+                            <ul class="service-features">
+                                <li>Curriculum-aligned content for primary and secondary education</li>
+                                <li>Low-bandwidth optimization for rural access</li>
+                                <li>Offline content download capabilities</li>
+                                <li>Interactive assessments and progress tracking</li>
+                            </ul>
+                        </div>
+                        <div class="service-card">
+                            <div class="service-icon"><i class="fas fa-code"></i></div>
+                            <h3>Skills Development Program</h3>
+                            <p>Vocational training and skills development courses focused on in-demand digital skills to address employment gaps and create economic opportunities.</p>
+                            <ul class="service-features">
+                                <li>Software development and programming courses</li>
+                                <li>Data analytics and digital marketing skills</li>
+                                <li>Industry-recognized certifications</li>
+                                <li>Mentorship and job placement support</li>
+                            </ul>
+                        </div>
+                        <div class="service-card">
+                            <div class="service-icon"><i class="fas fa-chalkboard-teacher"></i></div>
+                            <h3>Teacher Empowerment Tools</h3>
+                            <p>Digital tools and resources to support educators in delivering effective and engaging instruction across various subjects and learning environments.</p>
+                            <ul class="service-features">
+                                <li>Lesson planning and content management</li>
+                                <li>Student performance analytics</li>
+                                <li>Interactive teaching tools and simulations</li>
+                                <li>Professional development resources</li>
+                            </ul>
+                        </div>
                     </div>
-                    <div class="solution-box">
-                        <div class="solution-icon"><i class="fas fa-solar-panel"></i></div>
-                        <h3>Renewable Energy</h3>
-                        <p>Affordable solar power solutions with flexible payment options</p>
+                </div>
+                <div class="service-cta">
+                    <h3>Interested in our educational technology solutions?</h3>
+                    <a href="contact.html" class="btn btn-primary">Speak With Our EdTech Team</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="healthtech" class="service-section">
+            <div class="container">
+                <div class="service-content">
+                    <h2 class="section-title">Healthcare <span class="gradient-text">Technology</span></h2>
+                    <p class="service-intro">Digital health solutions designed to improve healthcare access, quality, and efficiency across Uganda, with particular focus on underserved communities.</p>
+                    
+                    <div class="service-grid">
+                        <div class="service-card">
+                            <div class="service-icon"><i class="fas fa-video"></i></div>
+                            <h3>Telemedicine Platform</h3>
+                            <p>A comprehensive telehealth platform connecting patients with healthcare providers remotely, featuring both online and offline capabilities for reliable service.</p>
+                            <ul class="service-features">
+                                <li>Video, audio, and text consultation options</li>
+                                <li>Offline patient data storage for intermittent connectivity</li>
+                                <li>E-prescription and medication reminder system</li>
+                                <li>Integration with local health facilities</li>
+                            </ul>
+                        </div>
+                        <div class="service-card">
+                            <div class="service-icon"><i class="fas fa-hospital-user"></i></div>
+                            <h3>Health Information System</h3>
+                            <p>A digital platform for healthcare providers to manage patient records, track medical inventory, schedule appointments, and improve operational efficiency.</p>
+                            <ul class="service-features">
+                                <li>Electronic medical records management</li>
+                                <li>Inventory and supply chain management</li>
+                                <li>Staff scheduling and resource allocation</li>
+                                <li>Data analytics for healthcare planning</li>
+                            </ul>
+                        </div>
+                        <div class="service-card">
+                            <div class="service-icon"><i class="fas fa-tablets"></i></div>
+                            <h3>Medication Authentication</h3>
+                            <p>A mobile solution that helps patients and healthcare providers verify the authenticity of medications to combat counterfeit drugs in the market.</p>
+                            <ul class="service-features">
+                                <li>QR code and SMS-based verification</li>
+                                <li>Drug information and side effects database</li>
+                                <li>Counterfeit reporting mechanism</li>
+                                <li>Medication expiry tracking</li>
+                            </ul>
+                        </div>
                     </div>
-                    <div class="solution-box">
-                        <div class="solution-icon"><i class="fas fa-recycle"></i></div>
-                        <h3>Waste Management</h3>
-                        <p>Digital platforms connecting waste generators with collectors and recyclers</p>
+                </div>
+                <div class="service-cta">
+                    <h3>Need healthcare technology solutions?</h3>
+                    <a href="contact.html" class="btn btn-primary">Contact Our HealthTech Team</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="logistics" class="service-section">
+            <div class="container">
+                <div class="service-content">
+                    <h2 class="section-title">Logistics & <span class="gradient-text">Transportation</span></h2>
+                    <p class="service-intro">Digital solutions to improve mobility, delivery efficiency, and logistics management across urban and rural Uganda.</p>
+                    
+                    <div class="service-grid">
+                        <div class="service-card">
+                            <div class="service-icon"><i class="fas fa-car"></i></div>
+                            <h3>Ride-Hailing Platform</h3>
+                            <p>A locally optimized ride-hailing service catering to the specific needs of the Ugandan market with flexible transportation options.</p>
+                            <ul class="service-features">
+                                <li>Multiple vehicle options (cars, boda bodas, tuk-tuks)</li>
+                                <li>USSD access for feature phone users</li>
+                                <li>Offline map functionality for low connectivity areas</li>
+                                <li>Driver verification and safety features</li>
+                            </ul>
+                        </div>
+                        <div class="service-card">
+                            <div class="service-icon"><i class="fas fa-box"></i></div>
+                            <h3>Delivery Management</h3>
+                            <p>An end-to-end platform connecting businesses with delivery providers to facilitate efficient and affordable delivery of goods across Uganda.</p>
+                            <ul class="service-features">
+                                <li>Real-time tracking and delivery status updates</li>
+                                <li>Route optimization for fuel efficiency</li>
+                                <li>Delivery scheduling and batch processing</li>
+                                <li>Digital proof of delivery and payment collection</li>
+                            </ul>
+                        </div>
+                        <div class="service-card">
+                            <div class="service-icon"><i class="fas fa-warehouse"></i></div>
+                            <h3>Inventory & Warehouse</h3>
+                            <p>Digital inventory and warehouse management solutions to optimize storage, tracking, and distribution of goods for businesses of all sizes.</p>
+                            <ul class="service-features">
+                                <li>Inventory tracking and stock level alerts</li>
+                                <li>Barcode/QR code scanning functionality</li>
+                                <li>Space optimization and warehouse mapping</li>
+                                <li>Integration with e-commerce and accounting systems</li>
+                            </ul>
+                        </div>
                     </div>
-                    <div class="solution-box">
-                        <div class="solution-icon"><i class="fas fa-shopping-cart"></i></div>
-                        <h3>E-Commerce</h3>
-                        <p>Specialized e-commerce platforms for local businesses and artisans</p>
+                </div>
+                <div class="service-cta">
+                    <h3>Looking to optimize your logistics operations?</h3>
+                    <a href="contact.html" class="btn btn-primary">Consult Our Logistics Team</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="energy" class="service-section">
+            <div class="container">
+                <div class="service-content">
+                    <h2 class="section-title">Renewable <span class="gradient-text">Energy</span></h2>
+                    <p class="service-intro">Digital solutions to support the adoption, management, and optimization of renewable energy systems across Uganda.</p>
+                    
+                    <div class="service-grid">
+                        <div class="service-card">
+                            <div class="service-icon"><i class="fas fa-solar-panel"></i></div>
+                            <h3>Solar Energy Management</h3>
+                            <p>Digital platforms for monitoring, managing, and optimizing solar energy systems for homes, businesses, and community installations.</p>
+                            <ul class="service-features">
+                                <li>Real-time energy production and consumption monitoring</li>
+                                <li>Predictive maintenance alerts and diagnostics</li>
+                                <li>Pay-as-you-go integration for solar installations</li>
+                                <li>Energy usage optimization recommendations</li>
+                            </ul>
+                        </div>
+                        <div class="service-card">
+                            <div class="service-icon"><i class="fas fa-plug"></i></div>
+                            <h3>Micro-grid Solutions</h3>
+                            <p>Technology platforms for managing community micro-grids, enabling rural electrification and energy sharing between households and businesses.</p>
+                            <ul class="service-features">
+                                <li>Load balancing and distribution management</li>
+                                <li>Digital payment and credit systems</li>
+                                <li>Remote monitoring and control capabilities</li>
+                                <li>Community energy usage analytics</li>
+                            </ul>
+                        </div>
+                        <div class="service-card">
+                            <div class="service-icon"><i class="fas fa-leaf"></i></div>
+                            <h3>Clean Cooking Technology</h3>
+                            <p>Digital solutions to support the adoption and management of clean cooking technologies, reducing reliance on traditional biomass fuels.</p>
+                            <ul class="service-features">
+                                <li>Smart stove monitoring and efficiency tracking</li>
+                                <li>Fuel delivery and subscription management</li>
+                                <li>Carbon credit and impact measurement</li>
+                                <li>Community education and adoption tools</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="service-cta">
+                    <h3>Interested in renewable energy solutions?</h3>
+                    <a href="contact.html" class="btn btn-primary">Reach Out To Our Energy Team</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="custom-solutions">
+            <div class="container">
+                <div class="custom-solutions-content">
+                    <h2 class="section-title">Custom <span class="gradient-text">Solutions</span></h2>
+                    <p>Don't see exactly what you need? Our team of technology experts can create custom solutions tailored to your specific business challenges and opportunities.</p>
+                    <p>We follow a collaborative development process that ensures your unique requirements are met with innovative, scalable technology solutions.</p>
+                    <a href="contact.html" class="btn btn-primary">Discuss Your Custom Project</a>
+                </div>
+                <div class="custom-solutions-image">
+                    <div class="orbit-container">
+                        <div class="orbit">
+                            <div class="planet"></div>
+                            <div class="satellite satellite-1"><i class="fas fa-code"></i></div>
+                            <div class="satellite satellite-2"><i class="fas fa-cogs"></i></div>
+                            <div class="satellite satellite-3"><i class="fas fa-rocket"></i></div>
+                        </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <section class="cta-section">
-            <h2>Ready to transform your business with technology?</h2>
-            <p>Contact us today to discuss how our solutions can address your specific challenges.</p>
-            <a href="contact.html" class="cta-primary">Get Started</a>
+        <section class="how-we-work">
+            <div class="container">
+                <h2 class="section-title">How We <span class="gradient-text">Work</span></h2>
+                <div class="process-steps">
+                    <div class="process-step">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <h3>Discovery</h3>
+                            <p>We start by understanding your specific challenges, goals, and context through in-depth consultations.</p>
+                        </div>
+                    </div>
+                    <div class="process-step">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <h3>Solution Design</h3>
+                            <p>Our team designs a tailored technology solution that addresses your unique requirements and constraints.</p>
+                        </div>
+                    </div>
+                    <div class="process-step">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <h3>Development</h3>
+                            <p>We build your solution using agile methodologies, with regular updates and opportunities for feedback.</p>
+                        </div>
+                    </div>
+                    <div class="process-step">
+                        <div class="step-number">4</div>
+                        <div class="step-content">
+                            <h3>Implementation</h3>
+                            <p>We deploy your solution with comprehensive training and support to ensure smooth adoption.</p>
+                        </div>
+                    </div>
+                    <div class="process-step">
+                        <div class="step-number">5</div>
+                        <div class="step-content">
+                            <h3>Ongoing Support</h3>
+                            <p>We provide continuous maintenance, updates, and improvements to keep your solution performing optimally.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta">
+            <div class="container">
+                <h2>Ready to Transform Your Business with Technology?</h2>
+                <p>Let's discuss how our solutions can address your specific challenges and opportunities.</p>
+                <a href="contact.html" class="btn btn-primary">Contact Us Today</a>
+            </div>
         </section>
     </main>
 
     <footer>
-        <div class="footer-content">
-            <div class="footer-logo">
-                <h1>bXb<span>Tech</span></h1>
-                <p>Transforming Uganda through Technology</p>
-            </div>
-            <div class="footer-links">
-                <div class="link-group">
-                    <h4>Quick Links</h4>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <div class="logo">
+                        <span>bXb</span>Tech
+                    </div>
+                    <p>Innovative technology solutions for Uganda's growing digital landscape.</p>
+                </div>
+                <div class="footer-links">
+                    <h3>Quick Links</h3>
                     <ul>
                         <li><a href="index.html">Home</a></li>
                         <li><a href="about.html">About Us</a></li>
-                        <li><a href="services.html">Solutions</a></li>
+                        <li><a href="services.html">Services</a></li>
                         <li><a href="contact.html">Contact</a></li>
                     </ul>
                 </div>
-                <div class="link-group">
-                    <h4>Solutions</h4>
+                <div class="footer-solutions">
+                    <h3>Solutions</h3>
                     <ul>
-                        <li><a href="services.html#fintech">FinTech</a></li>
-                        <li><a href="services.html#agtech">AgTech</a></li>
+                        <li><a href="services.html#fintech">Fintech</a></li>
+                        <li><a href="services.html#agtech">Agtech</a></li>
                         <li><a href="services.html#edtech">EdTech</a></li>
                         <li><a href="services.html#healthtech">HealthTech</a></li>
                     </ul>
                 </div>
-                <div class="link-group">
-                    <h4>Connect</h4>
-                    <ul>
-                        <li><a href="#"><i class="fab fa-linkedin"></i> LinkedIn</a></li>
-                        <li><a href="#"><i class="fab fa-twitter"></i> Twitter</a></li>
-                        <li><a href="#"><i class="fab fa-facebook"></i> Facebook</a></li>
-                        <li><a href="#"><i class="fab fa-instagram"></i> Instagram</a></li>
-                    </ul>
+                <div class="footer-contact">
+                    <h3>Contact Us</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> Innovation Hub, Kampala, Uganda</p>
+                    <p><i class="fas fa-phone"></i> +256 700 123 456</p>
+                    <p><i class="fas fa-envelope"></i> info@bxbtech.com</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
                 </div>
             </div>
-        </div>
-        <div class="footer-bottom">
-            <p>&copy; 2025 bXbTech. All rights reserved.</p>
+            <div class="footer-bottom">
+                <p>&copy; 2025 bXbTech. All Rights Reserved.</p>
+            </div>
         </div>
     </footer>
 

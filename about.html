@@ -5,58 +5,96 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>About Us - bXbTech</title>
     <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
+    <div class="particles-container" id="particles"></div>
+    
     <header>
-        <div class="logo">
-            <h1>bXb<span>Tech</span></h1>
-        </div>
-        <nav>
-            <div class="hamburger-menu">
-                <div class="bar"></div>
-                <div class="bar"></div>
-                <div class="bar"></div>
+        <div class="container">
+            <div class="logo">
+                <span>bXb</span>Tech
             </div>
-            <ul class="nav-links">
-                <li><a href="index.html">Home</a></li>
-                <li><a href="about.html" class="active">About</a></li>
-                <li><a href="services.html">Solutions</a></li>
-                <li><a href="contact.html">Contact</a></li>
-            </ul>
-        </nav>
+            <nav>
+                <button class="mobile-menu-btn">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </button>
+                <ul class="nav-menu">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html" class="active">About</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
     </header>
 
     <main>
         <section class="page-header">
-            <h1>About <span class="highlight">bXbTech</span></h1>
-            <p>Pioneering technology solutions for Uganda's unique challenges</p>
+            <div class="container">
+                <h1>About <span class="gradient-text">bXbTech</span></h1>
+                <p>Pioneering technology solutions tailored for Uganda's unique challenges and opportunities</p>
+            </div>
+        </section>
+
+        <section class="about-story">
+            <div class="container">
+                <div class="about-content">
+                    <h2 class="section-title">Our <span class="gradient-text">Story</span></h2>
+                    <p>Founded in 2022, bXbTech emerged from a vision to harness technology as a catalyst for economic and social development in Uganda. Our founders, experienced technologists with deep local knowledge, recognized that imported technological solutions often failed to address the unique challenges faced by Ugandan businesses and communities.</p>
+                    <p>We set out to build a company that would develop contextually relevant technology solutions - innovations that consider Uganda's infrastructure, economic conditions, and social dynamics. Today, bXbTech stands at the forefront of Uganda's technological revolution, creating digital solutions that are accessible, practical, and transformative.</p>
+                </div>
+                <div class="about-image">
+                    <div class="floating-cube"></div>
+                </div>
+            </div>
         </section>
 
         <section class="mission-vision">
             <div class="container">
                 <div class="mission">
+                    <div class="mission-icon">
+                        <i class="fas fa-bullseye"></i>
+                    </div>
                     <h2>Our Mission</h2>
-                    <p>To empower Ugandan businesses and communities through accessible, innovative technology solutions that address local challenges and create sustainable growth.</p>
+                    <p>To develop accessible, innovative technology solutions that address Uganda's unique challenges, empower local businesses, and improve the quality of life for all Ugandans.</p>
                 </div>
                 <div class="vision">
+                    <div class="vision-icon">
+                        <i class="fas fa-eye"></i>
+                    </div>
                     <h2>Our Vision</h2>
-                    <p>To be the leading technology innovator in East Africa, driving digital transformation that improves lives and creates economic opportunities for all Ugandans.</p>
+                    <p>A digitally empowered Uganda where technology bridges gaps, creates opportunities, and drives sustainable economic growth and social development.</p>
                 </div>
             </div>
         </section>
 
-        <section class="our-story">
+        <section class="values">
             <div class="container">
-                <h2>Our <span class="highlight">Story</span></h2>
-                <div class="story-content">
-                    <div class="story-text">
-                        <p>Founded in 2022 by a team of passionate Ugandan technologists, bXbTech emerged from a shared vision to solve local challenges through technology.</p>
-                        <p>We recognized that while global tech solutions were flooding the market, few were designed with the unique context of Uganda in mind. Our founding team, with backgrounds in software development, agriculture, finance, and healthcare, came together to create solutions specifically tailored to the Ugandan context.</p>
-                        <p>Today, bXbTech has grown into a leading technology innovator, working with businesses, farmers, healthcare providers, and educational institutions across Uganda to implement solutions that drive real impact.</p>
+                <h2 class="section-title">Our <span class="gradient-text">Values</span></h2>
+                <div class="values-grid">
+                    <div class="value-card">
+                        <div class="value-icon"><i class="fas fa-handshake"></i></div>
+                        <h3>Local Relevance</h3>
+                        <p>We design all our solutions with deep understanding of the Ugandan context, ensuring they address real local needs.</p>
                     </div>
-                    <div class="story-image">
-                        <div class="image-placeholder"></div>
+                    <div class="value-card">
+                        <div class="value-icon"><i class="fas fa-lightbulb"></i></div>
+                        <h3>Innovation</h3>
+                        <p>We constantly push boundaries and explore new approaches to solve complex challenges with simple, elegant solutions.</p>
+                    </div>
+                    <div class="value-card">
+                        <div class="value-icon"><i class="fas fa-users"></i></div>
+                        <h3>Inclusivity</h3>
+                        <p>We create technologies that are accessible to all Ugandans, regardless of their location, education, or economic status.</p>
+                    </div>
+                    <div class="value-card">
+                        <div class="value-icon"><i class="fas fa-shield-alt"></i></div>
+                        <h3>Integrity</h3>
+                        <p>We operate with transparency, honesty, and ethical standards in all our business dealings and technology practices.</p>
                     </div>
                 </div>
             </div>
@@ -64,55 +102,52 @@
 
         <section class="team">
             <div class="container">
-                <h2>Our <span class="highlight">Team</span></h2>
+                <h2 class="section-title">Our <span class="gradient-text">Team</span></h2>
+                <p class="team-intro">Led by experts with deep local knowledge and global technology expertise, our diverse team is passionate about creating innovative solutions for Uganda.</p>
                 <div class="team-grid">
                     <div class="team-member">
-                        <div class="member-image"></div>
-                        <h3>Sarah Namuli</h3>
-                        <p>Co-Founder & CEO</p>
+                        <div class="member-photo"></div>
+                        <h3>Leadership Team</h3>
+                        <p>Our executive team combines extensive experience in technology, business development, and local market understanding.</p>
                     </div>
                     <div class="team-member">
-                        <div class="member-image"></div>
-                        <h3>Daniel Opio</h3>
-                        <p>Co-Founder & CTO</p>
+                        <div class="member-photo"></div>
+                        <h3>Engineering Talent</h3>
+                        <p>Our engineers blend technical expertise with creative problem-solving to build robust, scalable solutions.</p>
                     </div>
                     <div class="team-member">
-                        <div class="member-image"></div>
-                        <h3>Patricia Akello</h3>
-                        <p>Head of AgTech Solutions</p>
+                        <div class="member-photo"></div>
+                        <h3>Local Experts</h3>
+                        <p>We work with domain specialists across agriculture, finance, healthcare, and education sectors.</p>
                     </div>
-                    <div class="team-member">
-                        <div class="member-image"></div>
-                        <h3>Emmanuel Mugisha</h3>
-                        <p>Lead, FinTech Development</p>
-                    </div>
+                </div>
+                <div class="join-team">
+                    <h3>Join Our Team</h3>
+                    <p>We're always looking for talented individuals who share our passion for technology and impact.</p>
+                    <a href="contact.html" class="btn btn-secondary">View Opportunities</a>
                 </div>
             </div>
         </section>
 
-        <section class="values">
+        <section class="impact">
             <div class="container">
-                <h2>Our <span class="highlight">Values</span></h2>
-                <div class="values-grid">
-                    <div class="value-card">
-                        <div class="value-icon"><i class="fas fa-handshake"></i></div>
-                        <h3>Local Context</h3>
-                        <p>We prioritize understanding and addressing the unique needs of Ugandan communities.</p>
+                <h2 class="section-title">Our <span class="gradient-text">Impact</span></h2>
+                <div class="impact-metrics">
+                    <div class="metric">
+                        <div class="metric-number">25,000+</div>
+                        <p>Farmers using our agricultural technology solutions</p>
                     </div>
-                    <div class="value-card">
-                        <div class="value-icon"><i class="fas fa-lightbulb"></i></div>
-                        <h3>Innovation</h3>
-                        <p>We continuously explore new approaches to solve challenging problems.</p>
+                    <div class="metric">
+                        <div class="metric-number">₩500M+</div>
+                        <p>Facilitated through our financial technology platforms</p>
                     </div>
-                    <div class="value-card">
-                        <div class="value-icon"><i class="fas fa-users"></i></div>
-                        <h3>Inclusion</h3>
-                        <p>We design solutions that are accessible to all, regardless of technical literacy or resources.</p>
+                    <div class="metric">
+                        <div class="metric-number">15,000+</div>
+                        <p>Students accessing education through our platforms</p>
                     </div>
-                    <div class="value-card">
-                        <div class="value-icon"><i class="fas fa-seedling"></i></div>
-                        <h3>Sustainability</h3>
-                        <p>We create technology that drives long-term positive impact on communities and the environment.</p>
+                    <div class="metric">
+                        <div class="metric-number">30+</div>
+                        <p>Districts reached across Uganda</p>
                     </div>
                 </div>
             </div>
@@ -120,63 +155,81 @@
 
         <section class="partners">
             <div class="container">
-                <h2>Our <span class="highlight">Partners</span></h2>
+                <h2 class="section-title">Our <span class="gradient-text">Partners</span></h2>
+                <p>We collaborate with leading organizations to extend our impact and reach.</p>
                 <div class="partners-grid">
                     <div class="partner">
                         <div class="partner-logo"></div>
+                        <p>Ministry of ICT Uganda</p>
                     </div>
                     <div class="partner">
                         <div class="partner-logo"></div>
+                        <p>Innovation Village</p>
                     </div>
                     <div class="partner">
                         <div class="partner-logo"></div>
+                        <p>Makerere University</p>
                     </div>
                     <div class="partner">
                         <div class="partner-logo"></div>
+                        <p>USAID Digital Inclusion</p>
                     </div>
                 </div>
+            </div>
+        </section>
+
+        <section class="cta">
+            <div class="container">
+                <h2>Ready to Partner with Us?</h2>
+                <p>Let's work together to create technology solutions that make a difference.</p>
+                <a href="contact.html" class="btn btn-primary">Get In Touch</a>
             </div>
         </section>
     </main>
 
     <footer>
-        <div class="footer-content">
-            <div class="footer-logo">
-                <h1>bXb<span>Tech</span></h1>
-                <p>Transforming Uganda through Technology</p>
-            </div>
-            <div class="footer-links">
-                <div class="link-group">
-                    <h4>Quick Links</h4>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <div class="logo">
+                        <span>bXb</span>Tech
+                    </div>
+                    <p>Innovative technology solutions for Uganda's growing digital landscape.</p>
+                </div>
+                <div class="footer-links">
+                    <h3>Quick Links</h3>
                     <ul>
                         <li><a href="index.html">Home</a></li>
                         <li><a href="about.html">About Us</a></li>
-                        <li><a href="services.html">Solutions</a></li>
+                        <li><a href="services.html">Services</a></li>
                         <li><a href="contact.html">Contact</a></li>
                     </ul>
                 </div>
-                <div class="link-group">
-                    <h4>Solutions</h4>
+                <div class="footer-solutions">
+                    <h3>Solutions</h3>
                     <ul>
-                        <li><a href="services.html#fintech">FinTech</a></li>
-                        <li><a href="services.html#agtech">AgTech</a></li>
+                        <li><a href="services.html#fintech">Fintech</a></li>
+                        <li><a href="services.html#agtech">Agtech</a></li>
                         <li><a href="services.html#edtech">EdTech</a></li>
                         <li><a href="services.html#healthtech">HealthTech</a></li>
                     </ul>
                 </div>
-                <div class="link-group">
-                    <h4>Connect</h4>
-                    <ul>
-                        <li><a href="#"><i class="fab fa-linkedin"></i> LinkedIn</a></li>
-                        <li><a href="#"><i class="fab fa-twitter"></i> Twitter</a></li>
-                        <li><a href="#"><i class="fab fa-facebook"></i> Facebook</a></li>
-                        <li><a href="#"><i class="fab fa-instagram"></i> Instagram</a></li>
-                    </ul>
+                <div class="footer-contact">
+                    <h3>Contact Us</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> Innovation Hub, Kampala, Uganda</p>
+                    <p><i class="fas fa-phone"></i> +256 700 123 456</p>
+                    <p><i class="fas fa-envelope"></i> info@bxbtech.com</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
                 </div>
             </div>
-        </div>
-        <div class="footer-bottom">
-            <p>&copy; 2025 bXbTech. All rights reserved.</p>
+            <div class="footer-bottom">
+                <p>&copy; 2025 bXbTech. All Rights Reserved.</p>
+            </div>
         </div>
     </footer>
 

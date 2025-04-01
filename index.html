@@ -3,159 +3,217 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>bXbTech - Transforming Uganda through Technology</title>
+    <title>bXbTech - Innovative Tech Solutions for Uganda</title>
     <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
+    <div class="particles-container" id="particles"></div>
+    
     <header>
-        <div class="logo">
-            <h1>bXb<span>Tech</span></h1>
-        </div>
-        <nav>
-            <div class="hamburger-menu">
-                <div class="bar"></div>
-                <div class="bar"></div>
-                <div class="bar"></div>
+        <div class="container">
+            <div class="logo">
+                <span>bXb</span>Tech
             </div>
-            <ul class="nav-links">
-                <li><a href="index.html" class="active">Home</a></li>
-                <li><a href="about.html">About</a></li>
-                <li><a href="services.html">Solutions</a></li>
-                <li><a href="contact.html">Contact</a></li>
-            </ul>
-        </nav>
+            <nav>
+                <button class="mobile-menu-btn">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </button>
+                <ul class="nav-menu">
+                    <li><a href="index.html" class="active">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
     </header>
 
     <main>
         <section class="hero">
-            <div class="hero-content">
-                <h1>Empowering Uganda's <span class="highlight">Digital Future</span></h1>
-                <p>Innovative tech solutions designed for the unique challenges and opportunities of East Africa</p>
-                <div class="cta-buttons">
-                    <a href="services.html" class="cta-primary">Explore Solutions</a>
-                    <a href="contact.html" class="cta-secondary">Get In Touch</a>
+            <div class="container">
+                <div class="hero-content">
+                    <h1>Transforming Uganda's <span class="gradient-text">Digital Landscape</span></h1>
+                    <p>Innovative technology solutions tailored to address local challenges and drive sustainable growth.</p>
+                    <div class="cta-buttons">
+                        <a href="services.html" class="btn btn-primary">Our Solutions</a>
+                        <a href="contact.html" class="btn btn-secondary">Get In Touch</a>
+                    </div>
                 </div>
-            </div>
-            <div class="hero-visual">
-                <div class="cube-container">
-                    <div class="cube">
-                        <div class="face front"><i class="fas fa-mobile-alt"></i></div>
-                        <div class="face back"><i class="fas fa-seedling"></i></div>
-                        <div class="face right"><i class="fas fa-graduation-cap"></i></div>
-                        <div class="face left"><i class="fas fa-heartbeat"></i></div>
-                        <div class="face top"><i class="fas fa-solar-panel"></i></div>
-                        <div class="face bottom"><i class="fas fa-recycle"></i></div>
+                <div class="hero-image">
+                    <div class="cube-container">
+                        <div class="cube">
+                            <div class="face front"><i class="fas fa-mobile-alt"></i></div>
+                            <div class="face back"><i class="fas fa-hand-holding-usd"></i></div>
+                            <div class="face right"><i class="fas fa-seedling"></i></div>
+                            <div class="face left"><i class="fas fa-graduation-cap"></i></div>
+                            <div class="face top"><i class="fas fa-sun"></i></div>
+                            <div class="face bottom"><i class="fas fa-heartbeat"></i></div>
+                        </div>
                     </div>
                 </div>
             </div>
         </section>
 
         <section class="solutions">
-            <h2>Innovative <span class="highlight">Solutions</span></h2>
-            <div class="solution-cards">
-                <div class="solution-card" data-aos="fade-up">
-                    <div class="card-icon"><i class="fas fa-wallet"></i></div>
-                    <h3>FinTech</h3>
-                    <p>Secure mobile payments and micro-lending platforms designed for financial inclusion</p>
-                </div>
-                <div class="solution-card" data-aos="fade-up" data-aos-delay="100">
-                    <div class="card-icon"><i class="fas fa-leaf"></i></div>
-                    <h3>AgTech</h3>
-                    <p>Precision farming and supply chain solutions to empower local farmers</p>
-                </div>
-                <div class="solution-card" data-aos="fade-up" data-aos-delay="200">
-                    <div class="card-icon"><i class="fas fa-book"></i></div>
-                    <h3>EdTech</h3>
-                    <p>Skills development and digital literacy platforms for the next generation</p>
-                </div>
-                <div class="solution-card" data-aos="fade-up" data-aos-delay="300">
-                    <div class="card-icon"><i class="fas fa-stethoscope"></i></div>
-                    <h3>HealthTech</h3>
-                    <p>Telemedicine and health information systems for improved healthcare access</p>
+            <div class="container">
+                <h2 class="section-title">Our <span class="gradient-text">Solutions</span></h2>
+                <div class="solutions-grid">
+                    <div class="solution-card">
+                        <div class="solution-icon"><i class="fas fa-mobile-alt"></i></div>
+                        <h3>Fintech Solutions</h3>
+                        <p>Secure mobile payment platforms and micro-lending services designed for financial inclusion.</p>
+                        <a href="services.html#fintech" class="read-more">Learn More <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                    <div class="solution-card">
+                        <div class="solution-icon"><i class="fas fa-seedling"></i></div>
+                        <h3>Agtech Solutions</h3>
+                        <p>Data-driven farming tools and supply chain management systems for agricultural optimization.</p>
+                        <a href="services.html#agtech" class="read-more">Learn More <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                    <div class="solution-card">
+                        <div class="solution-icon"><i class="fas fa-graduation-cap"></i></div>
+                        <h3>EdTech Platforms</h3>
+                        <p>Accessible learning resources and skills development programs for educational advancement.</p>
+                        <a href="services.html#edtech" class="read-more">Learn More <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                    <div class="solution-card">
+                        <div class="solution-icon"><i class="fas fa-heartbeat"></i></div>
+                        <h3>HealthTech Systems</h3>
+                        <p>Telemedicine platforms and healthcare management solutions for improved healthcare access.</p>
+                        <a href="services.html#healthtech" class="read-more">Learn More <i class="fas fa-arrow-right"></i></a>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <section class="stats">
-            <div class="stat-item" data-aos="zoom-in">
-                <span class="counter">500+</span>
-                <p>Local Businesses Empowered</p>
-            </div>
-            <div class="stat-item" data-aos="zoom-in" data-aos-delay="100">
-                <span class="counter">20,000+</span>
-                <p>Ugandans Impacted</p>
-            </div>
-            <div class="stat-item" data-aos="zoom-in" data-aos-delay="200">
-                <span class="counter">15+</span>
-                <p>Innovative Solutions</p>
-            </div>
-            <div class="stat-item" data-aos="zoom-in" data-aos-delay="300">
-                <span class="counter">6</span>
-                <p>Industry Sectors</p>
+        <section class="why-us">
+            <div class="container">
+                <div class="why-us-content">
+                    <h2 class="section-title">Why Choose <span class="gradient-text">bXbTech</span></h2>
+                    <div class="feature">
+                        <div class="feature-icon"><i class="fas fa-map-marker-alt"></i></div>
+                        <div class="feature-text">
+                            <h3>Locally Focused</h3>
+                            <p>Solutions tailored specifically for Ugandan challenges and opportunities.</p>
+                        </div>
+                    </div>
+                    <div class="feature">
+                        <div class="feature-icon"><i class="fas fa-lightbulb"></i></div>
+                        <div class="feature-text">
+                            <h3>Innovative Approach</h3>
+                            <p>Cutting-edge technology adapted for practical, accessible implementation.</p>
+                        </div>
+                    </div>
+                    <div class="feature">
+                        <div class="feature-icon"><i class="fas fa-users"></i></div>
+                        <div class="feature-text">
+                            <h3>Community Impact</h3>
+                            <p>Committed to creating sustainable solutions that empower communities.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="why-us-image">
+                    <div class="glowing-circle"></div>
+                </div>
             </div>
         </section>
 
         <section class="testimonials">
-            <h2>Trusted by <span class="highlight">Local Innovators</span></h2>
-            <div class="testimonial-slider">
-                <div class="testimonial">
-                    <p>"bXbTech's AgTech solution revolutionized how we connect with markets, increasing our profits by 40% in just six months."</p>
-                    <div class="testimonial-author">
-                        <div class="author-image"></div>
-                        <div class="author-info">
-                            <h4>David Okello</h4>
-                            <p>Farmer Cooperative Leader, Gulu</p>
+            <div class="container">
+                <h2 class="section-title">What Our <span class="gradient-text">Clients Say</span></h2>
+                <div class="testimonial-slider" id="testimonial-slider">
+                    <div class="testimonial">
+                        <div class="testimonial-content">
+                            <p>"bXbTech's mobile payment solution has transformed how we handle transactions, increasing efficiency by 60% and expanding our customer base."</p>
+                            <div class="testimonial-author">
+                                <h4>Kampala Retail Association</h4>
+                                <p>Fintech Client</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial">
+                        <div class="testimonial-content">
+                            <p>"The agricultural data platform provided by bXbTech has helped our cooperative increase crop yields by 35% while reducing resource waste significantly."</p>
+                            <div class="testimonial-author">
+                                <h4>Eastern Uganda Farmers Cooperative</h4>
+                                <p>Agtech Client</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial">
+                        <div class="testimonial-content">
+                            <p>"Their telemedicine platform has allowed us to reach patients in remote villages, providing critical healthcare access to over 10,000 individuals."</p>
+                            <div class="testimonial-author">
+                                <h4>Rural Health Initiative</h4>
+                                <p>Healthtech Client</p>
+                            </div>
                         </div>
                     </div>
                 </div>
+                <div class="slider-controls">
+                    <button id="prev-testimonial"><i class="fas fa-chevron-left"></i></button>
+                    <div class="slider-dots" id="slider-dots"></div>
+                    <button id="next-testimonial"><i class="fas fa-chevron-right"></i></button>
+                </div>
             </div>
-            <div class="testimonial-dots">
-                <span class="dot active"></span>
-                <span class="dot"></span>
-                <span class="dot"></span>
+        </section>
+
+        <section class="cta">
+            <div class="container">
+                <h2>Ready to Transform Your Business?</h2>
+                <p>Let's discuss how our tailored technology solutions can address your specific challenges.</p>
+                <a href="contact.html" class="btn btn-primary">Contact Us Today</a>
             </div>
         </section>
     </main>
 
     <footer>
-        <div class="footer-content">
-            <div class="footer-logo">
-                <h1>bXb<span>Tech</span></h1>
-                <p>Transforming Uganda through Technology</p>
-            </div>
-            <div class="footer-links">
-                <div class="link-group">
-                    <h4>Quick Links</h4>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <div class="logo">
+                        <span>bXb</span>Tech
+                    </div>
+                    <p>Innovative technology solutions for Uganda's growing digital landscape.</p>
+                </div>
+                <div class="footer-links">
+                    <h3>Quick Links</h3>
                     <ul>
                         <li><a href="index.html">Home</a></li>
                         <li><a href="about.html">About Us</a></li>
-                        <li><a href="services.html">Solutions</a></li>
+                        <li><a href="services.html">Services</a></li>
                         <li><a href="contact.html">Contact</a></li>
                     </ul>
                 </div>
-                <div class="link-group">
-                    <h4>Solutions</h4>
+                <div class="footer-solutions">
+                    <h3>Solutions</h3>
                     <ul>
-                        <li><a href="services.html#fintech">FinTech</a></li>
-                        <li><a href="services.html#agtech">AgTech</a></li>
+                        <li><a href="services.html#fintech">Fintech</a></li>
+                        <li><a href="services.html#agtech">Agtech</a></li>
                         <li><a href="services.html#edtech">EdTech</a></li>
                         <li><a href="services.html#healthtech">HealthTech</a></li>
                     </ul>
                 </div>
-                <div class="link-group">
-                    <h4>Connect</h4>
-                    <ul>
-                        <li><a href="#"><i class="fab fa-linkedin"></i> LinkedIn</a></li>
-                        <li><a href="#"><i class="fab fa-twitter"></i> Twitter</a></li>
-                        <li><a href="#"><i class="fab fa-facebook"></i> Facebook</a></li>
-                        <li><a href="#"><i class="fab fa-instagram"></i> Instagram</a></li>
-                    </ul>
+                <div class="footer-contact">
+                    <h3>Contact Us</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> Innovation Hub, Kampala, Uganda</p>
+                    <p><i class="fas fa-phone"></i> +256 700 123 456</p>
+                    <p><i class="fas fa-envelope"></i> info@bxbtech.com</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
                 </div>
             </div>
-        </div>
-        <div class="footer-bottom">
-            <p>&copy; 2025 bXbTech. All rights reserved.</p>
+            <div class="footer-bottom">
+                <p>&copy; 2025 bXbTech. All Rights Reserved.</p>
+            </div>
         </div>
     </footer>
 
