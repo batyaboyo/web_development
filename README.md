@@ -1,2 +1,2 @@
-# Portfolio
-Simple React Portfolio
+# Batya Boyo
+My Portfolio
