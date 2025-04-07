@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BiqTrades - Advanced Trading Platform</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+        
+        :root {
+            --primary: #ff5722;
+            --secondary: #2196f3;
+            --dark: #0d1117;
+            --darker: #050a14;
+            --light: #ffffff;
+            --accent: #ff9800;
+            --chart-green: #00e676;
+            --chart-red: #ff5252;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, var(--darker), var(--dark));
+            color: var(--light);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        header {
+            padding: 20px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--light);
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo span {
+            color: var(--primary);
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+        
+        .nav-links a {
+            color: var(--light);
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+        
+        .nav-buttons {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .btn {
+            padding: 10px 20px;
+            border-radius: 5px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .btn-primary {
+            background: var(--primary);
+            color: var(--light);
+            border: none;
+        }
+        
+        .btn-primary:hover {
+            background: #ff6e40;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 87, 34, 0.3);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            color: var(--light);
+            border: 1px solid var(--secondary);
+        }
+        
+        .btn-secondary:hover {
+            background: var(--secondary);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(33, 150, 243, 0.3);
+        }
+        
+        .hero {
+            padding: 80px 0 40px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            background: radial-gradient(circle at top right, rgba(33, 150, 243, 0.1), transparent 50%);
+            z-index: -1;
+        }
+        
+        .hero::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            background: radial-gradient(circle at bottom left, rgba(255, 87, 34, 0.1), transparent 50%);
+            z-index: -1;
+        }
+        
+        .hero-content {
+            display: flex;
+            align-items: center;
+            gap: 60px;
+        }
+        
+        .hero-text {
+            flex: 1;
+        }
+        
+        .hero-text h1 {
+            font-size: 48px;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            background: linear-gradient(to right, var(--light), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .hero-text p {
+            font-size: 18px;
+            line-height: 1.6;
+            margin-bottom: 30px;
+            color: rgba(255, 255, 255, 0.8);
+        }
+        
+        .hero-chart {
+            flex: 1;
+            position: relative;
+        }
+        
+        .chart-container {
+            position: relative;
+            width: 100%;
+            height: 300px;
+            background: rgba(13, 17, 23, 0.8);
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        .chart-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(33, 150, 243, 0.1), rgba(255, 87, 34, 0.1));
+        }
+        
+        .chart-value {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(0, 0, 0, 0.6);
+            padding: 10px 15px;
+            border-radius: 5px;
+            font-weight: 600;
+            color: var(--chart-green);
+        }
+        
+        .features {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .section-title h2 {
+            font-size: 36px;
+            font-weight: 700;
+            background: linear-gradient(to right, var(--light), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 15px;
+        }
+        
+        .section-title p {
+            font-size: 18px;
+            color: rgba(255, 255, 255, 0.7);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .feature-card {
+            background: rgba(13, 17, 23, 0.5);
+            border-radius: 10px;
+            padding: 30px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            border-color: var(--secondary);
+        }
+        
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.3s ease;
+        }
+        
+        .feature-card:hover::before {
+            transform: scaleX(1);
+        }
+        
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 87, 34, 0.1);
+            border-radius: 50%;
+            margin-bottom: 20px;
+        }
+        
+        .feature-icon i {
+            font-size: 24px;
+            color: var(--primary);
+        }
+        
+        .feature-card h3 {
+            font-size: 22px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: var(--light);
+        }
+        
+        .feature-card p {
+            font-size: 16px;
+            line-height: 1.6;
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 20px;
+        }
+        
+        .feature-card a {
+            color: var(--primary);
+            font-weight: 500;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .glow {
+            position: absolute;
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.3;
+            z-index: -1;
+        }
+        
+        .glow-1 {
+            top: 20%;
+            left: 10%;
+            background: var(--primary);
+            animation: float 8s ease-in-out infinite;
+        }
+        
+        .glow-2 {
+            bottom: 10%;
+            right: 15%;
+            background: var(--secondary);
+            animation: float 10s ease-in-out infinite;
+        }
+        
+        .trading-tools {
+            padding: 80px 0;
+            background: linear-gradient(rgba(5, 10, 20, 0.7), rgba(5, 10, 20, 0.9));
+            position: relative;
+        }
+        
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        
+        .tool-card {
+            background: rgba(13, 17, 23, 0.7);
+            border-radius: 10px;
+            overflow: hidden;
+            transition: transform 0.3s ease;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .tool-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .tool-image {
+            height: 180px;
+            background: linear-gradient(135deg, #192b56, #0a1429);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .tool-content {
+            padding: 25px;
+        }
+        
+        .tool-content h3 {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--light);
+        }
+        
+        .tool-content p {
+            font-size: 15px;
+            line-height: 1.6;
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 15px;
+        }
+        
+        .cta {
+            padding: 100px 0;
+            text-align: center;
+            position: relative;
+            background: linear-gradient(rgba(5, 10, 20, 0.8), rgba(5, 10, 20, 1));
+        }
+        
+        .cta h2 {
+            font-size: 42px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            background: linear-gradient(to right, var(--light), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .cta p {
+            font-size: 18px;
+            color: rgba(255, 255, 255, 0.8);
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+        
+        .btn-cta {
+            background: linear-gradient(to right, var(--primary), #ff9800);
+            color: var(--light);
+            padding: 15px 35px;
+            font-size: 18px;
+            font-weight: 600;
+            border-radius: 5px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-block;
+            text-decoration: none;
+        }
+        
+        .btn-cta:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(255, 87, 34, 0.4);
+        }
+        
+        .stats {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 50px;
+            margin: 60px 0;
+        }
+        
+        .stat-item {
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-size: 42px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .stat-label {
+            font-size: 16px;
+            color: rgba(255, 255, 255, 0.7);
+        }
+        
+        footer {
+            background: var(--darker);
+            padding: 60px 0 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column h3 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: var(--light);
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+        
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-links a:hover {
+            color: var(--primary);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .footer-bottom p {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.6);
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+            100% {
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes pulse {
+            0% {
+                opacity: 0.5;
+            }
+            50% {
+                opacity: 1;
+            }
+            100% {
+                opacity: 0.5;
+            }
+        }
+        
+        @keyframes chartLine {
+            0% {
+                stroke-dashoffset: 1000;
+            }
+            100% {
+                stroke-dashoffset: 0;
+            }
+        }
+        
+        .animated-chart {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+        
+        .chart-line {
+            fill: none;
+            stroke: var(--chart-green);
+            stroke-width: 2;
+            stroke-dasharray: 1000;
+            stroke-dashoffset: 1000;
+            animation: chartLine 3s forwards ease-in-out;
+        }
+
+        .chart-area {
+            fill: url(#chartGradient);
+            opacity: 0.3;
+        }
+        
+        .datapoint {
+            fill: var(--light);
+            r: 0;
+            animation: dataPoint 0.5s forwards ease-out;
+            animation-delay: calc(var(--i) * 0.1s + 2.5s);
+        }
+        
+        @keyframes dataPoint {
+            to {
+                r: 3;
+            }
+        }
+        
+        .trade-button {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 10px 25px;
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid var(--primary);
+            border-radius: 5px;
+            color: var(--light);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .trade-button:hover {
+            background: var(--primary);
+            transform: translateX(-50%) translateY(-5px);
+            box-shadow: 0 5px 15px rgba(255, 87, 34, 0.3);
+        }
+        
+        /* Mobile responsiveness */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hero-content {
+                flex-direction: column;
+            }
+            
+            .hero-text h1 {
+                font-size: 36px;
+            }
+            
+            .stats {
+                gap: 20px;
+            }
+            
+            .stat-value {
+                font-size: 32px;
+            }
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: transparent;
+            border: none;
+            color: var(--light);
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .nav-buttons {
+                display: none;
+            }
+        }
+
+        /* Animation classes */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+        
+        .fade-in.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <div class="glow glow-1"></div>
+    <div class="glow glow-2"></div>
+
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">BIQ<span>TRADES</span></div>
+                
+                <div class="nav-links">
+                    <a href="#">Home</a>
+                    <a href="#">Trading</a>
+                    <a href="#">Education</a>
+                    <a href="#">Fund Management</a>
+                    <a href="#">About</a>
+                </div>
+                
+                <button class="mobile-menu-btn">☰</button>
+                
+                <div class="nav-buttons">
+                    <a href="#" class="btn btn-secondary">Log In</a>
+                    <a href="#" class="btn btn-primary">Start Trading</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text fade-in">
+                    <h1>Next-Gen Trading Platform for the Modern Investor</h1>
+                    <p>Join a revolutionary trading experience that transforms your investment strategy with advanced analytics, AI-driven insights, and real-time market data.</p>
+                    <a href="#" class="btn btn-primary">Get Started Now →</a>
+                </div>
+                
+                <div class="hero-chart fade-in">
+                    <div class="chart-container">
+                        <div class="animated-chart">
+                            <svg width="100%" height="100%" viewBox="0 0 500 300">
+                                <defs>
+                                    <linearGradient id="chartGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                                        <stop offset="0%" stop-color="var(--chart-green)" stop-opacity="0.5" />
+                                        <stop offset="100%" stop-color="var(--chart-green)" stop-opacity="0.01" />
+                                    </linearGradient>
+                                </defs>
+                                
+                                <path class="chart-line" d="M0,250 C50,240 75,200 100,190 C125,180 150,210 175,180 C200,150 225,130 250,120 C275,110 300,130 325,110 C350,90 375,80 400,70 C425,60 450,50 500,40" />
+                                
+                                <path class="chart-area" d="M0,250 C50,240 75,200 100,190 C125,180 150,210 175,180 C200,150 225,130 250,120 C275,110 300,130 325,110 C350,90 375,80 400,70 C425,60 450,50 500,40 L500,300 L0,300 Z" />
+                                
+                                <circle class="datapoint" cx="100" cy="190" r="0" style="--i: 1"></circle>
+                                <circle class="datapoint" cx="175" cy="180" r="0" style="--i: 2"></circle>
+                                <circle class="datapoint" cx="250" cy="120" r="0" style="--i: 3"></circle>
+                                <circle class="datapoint" cx="325" cy="110" r="0" style="--i: 4"></circle>
+                                <circle class="datapoint" cx="400" cy="70" r="0" style="--i: 5"></circle>
+                            </svg>
+                        </div>
+                        <div class="chart-overlay"></div>
+                        <div class="chart-value">+27.45%</div>
+                        <button class="trade-button">Trade Now</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="features">
+        <div class="container">
+            <div class="section-title fade-in">
+                <h2>Discover Superior Trading Features</h2>
+                <p>Tools and resources designed to maximize your trading potential and financial growth</p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">
+                        <i>📈</i>
+                    </div>
+                    <h3>Day Trading</h3>
+                    <p>Take advantage of short-term market fluctuations with our advanced day trading tools and real-time analytics.</p>
+                    <a href="#">Learn More →</a>
+                </div>
+                
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">
+                        <i>🔄</i>
+                    </div>
+                    <h3>Swing Trading</h3>
+                    <p>Maximize profits over days or weeks with swing trading strategies backed by predictive market analysis.</p>
+                    <a href="#">Learn More →</a>
+                </div>
+                
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">
+                        <i>🎓</i>
+                    </div>
+                    <h3>Trading Education</h3>
+                    <p>Access comprehensive trading courses, webinars, and personalized mentoring from industry experts.</p>
+                    <a href="#">Learn More →</a>
+                </div>
+                
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">
+                        <i>💼</i>
+                    </div>
+                    <h3>Fund Management</h3>
+                    <p>Let our expert traders manage your portfolio with proven strategies and risk management techniques.</p>
+                    <a href="#">Learn More →</a>
+                </div>
+                
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">
+                        <i>🔍</i>
+                    </div>
+                    <h3>Market Analysis</h3>
+                    <p>Get deep insights with technical analysis tools, AI pattern recognition, and market indicators.</p>
+                    <a href="#">Learn More →</a>
+                </div>
+                
+                <div class="feature-card fade-in">
+                    <div class="feature-icon">
+                        <i>⚡</i>
+                    </div>
+                    <h3>Automated Trading</h3>
+                    <p>Implement algorithm-based strategies that execute trades automatically when conditions are met.</p>
+                    <a href="#">Learn More →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="trading-tools">
+        <div class="container">
+            <div class="section-title fade-in">
+                <h2>Advanced Trading Tools</h2>
+                <p>Leverage cutting-edge technology to enhance your trading performance</p>
+            </div>
+            
+            <div class="tools-grid">
+                <div class="tool-card fade-in">
+                    <div class="tool-image">
+                        <!-- Tool visualization would go here -->
+                    </div>
+                    <div class="tool-content">
+                        <h3>AI Market Predictor</h3>
+                        <p>Harness the power of artificial intelligence to identify potential market movements before they happen.</p>
+                        <a href="#" class="btn btn-secondary">Explore</a>
+                    </div>
+                </div>
+                
+                <div class="tool-card fade-in">
+                    <div class="tool-image">
+                        <!-- Tool visualization would go here -->
+                    </div>
+                    <div class="tool-content">
+                        <h3>Risk Calculator</h3>
+                        <p>Optimize your position sizing and manage your risk with our advanced probability-based calculator.</p>
+                        <a href="#" class="btn btn-secondary">Explore</a>
+                    </div>
+                </div>
+                
+                <div class="tool-card fade-in">
+                    <div class="tool-image">
+                        <!-- Tool visualization would go here -->
+                    </div>
+                    <div class="tool-content">
+                        <h3>Pattern Scanner</h3>
+                        <p>Automatically identify chart patterns and technical setups across multiple timeframes and markets.</p>
+                        <a href="#" class="btn btn-secondary">Explore</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta">
+        <div class="container">
+            <h2 class="fade-in">Start Your Trading Journey Today</h2>
+            <p class="fade-in">Join thousands of successful traders who have transformed their financial future with BiqTrades</p>
+            
+            <div class="stats">
+                <div class="stat-item fade-in">
+                    <div class="stat-value">25K+</div>
+                    <div class="stat-label">Active Traders</div>
+                </div>
+                
+                <div class="stat-item fade-in">
+                    <div class="stat-value">$850M+</div>
+                    <div class="stat-label">Trading Volume</div>
+                </div>
+                
+                <div class="stat-item fade-in">
+                    <div class="stat-value">94%</div>
+                    <div class="stat-label">Client Satisfaction</div>
+                </div>
+            </div>
+            
+            <a href="#" class="btn-cta fade-in">Open Trading Account</a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>BiqTrades</h3>
+                    <p style="color: rgba(255, 255, 255, 0.7); margin-bottom: 20px;">The next-generation trading platform built for tomorrow's investors.</p>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Trading</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Day Trading</a></li>
+                        <li><a href="#">Swing Trading</a></li>
+                        <li><a href="#">Position Trading</a></li>
+                        <li><a href="#">Automated Trading</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Education</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Trading Courses</a></li>
+                        <li><a href="#">Live Webinars</a></li>
+                        <li><a href="#">Strategy Guides</a></li>
+                        <li><a href="#">One-on-One Coaching</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Company</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Our Team</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>© 2025 BiqTrades. All Rights Reserved. | Terms of Service | Privacy Policy</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Intersection Observer for scroll animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, {
+            threshold: 0.1
+        });
+        
+        // Observe all elements with fade-in class
+        document.querySelectorAll('.fade-in').forEach(element => {
+            observer.observe(element);
+        });
+        
+        // Mobile menu functionality
+        const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+        const navLinks = document.querySelector('.nav-links');
+        
+        if (mobileMenuBtn) {
+            mobileMenuBtn.addEventListener('click', () => {
+                navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
+            });
+        }
+        
+        // Chart animation for mobile
+        window.addEventListener('resize', adjustChartResponsiveness);
+        
+        function adjustChartResponsiveness() {
+            // Additional chart responsiveness logic here if needed
+        }
+        
+        // Simulated trading data updates
+        function updateChartValue() {
+            const chartValue = document.querySelector('.chart-value');
+            if (!chartValue) return;
+            
+            const currentValue = parseFloat(chartValue.textContent);
+            const change = (Math.random() * 0.6) - 0.3; // Random fluctuation
+            const newValue = (currentValue + change).toFixed(2);
+            
+            chartValue.textContent = newValue > 0 ? `+${newValue}%` : `${newValue}%`;
+            chartValue.style.color = newValue > 0 ? 'var(--chart-green)' : 'var(--chart-red)';
+            
+            setTimeout(updateChartValue, 3000); // Update every 3 seconds
+        }
+        
+        // Start the simulation after a delay
+        setTimeout(updateChartValue, 3000);
+    </script>
+</body>
+</html>
