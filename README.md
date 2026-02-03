@@ -1,2 +1,3 @@
-# Batya Boyo
-My Portfolio
+# Portfolio website 
+
+a simple portfolio website with react js
