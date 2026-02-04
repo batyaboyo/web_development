@@ -1,5 +1,27 @@
 document.addEventListener('DOMContentLoaded', () => {
-    
+
+    // --- Theme Toggle Logic ---
+    const themeToggle = document.getElementById('theme-toggle');
+    const currentTheme = localStorage.getItem('theme');
+
+    // Apply saved theme on load
+    if (currentTheme) {
+        document.documentElement.setAttribute('data-theme', currentTheme);
+    }
+
+    if (themeToggle) {
+        themeToggle.addEventListener('click', () => {
+            let theme = document.documentElement.getAttribute('data-theme');
+            if (theme === 'light') {
+                document.documentElement.removeAttribute('data-theme');
+                localStorage.setItem('theme', 'dark');
+            } else {
+                document.documentElement.setAttribute('data-theme', 'light');
+                localStorage.setItem('theme', 'light');
+            }
+        });
+    }
+
     // --- Mobile Menu Toggle ---
     const mobileBtn = document.querySelector('.mobile-menu-btn');
     const navList = document.querySelector('.nav-list');
@@ -9,7 +31,7 @@ document.addEventListener('DOMContentLoaded', () => {
         mobileBtn.addEventListener('click', () => {
             navList.classList.toggle('active');
             mobileBtn.classList.toggle('active');
-            
+
             // Toggle icon between bars and times
             const icon = mobileBtn.querySelector('i');
             if (navList.classList.contains('active')) {
@@ -36,7 +58,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // --- Active Link Highlighting on Scroll ---
     const sections = document.querySelectorAll('section');
-    
+
     const observerOptions = {
         root: null,
         threshold: 0.3, // Trigger when 30% of the section is visible
@@ -47,7 +69,7 @@ document.addEventListener('DOMContentLoaded', () => {
         entries.forEach(entry => {
             if (entry.isIntersecting) {
                 const currentId = entry.target.getAttribute('id');
-                
+
                 // Remove active class from all links
                 navLinks.forEach(link => {
                     link.classList.remove('active');
@@ -65,7 +87,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // --- Header Background on Scroll ---
     const header = document.querySelector('.header');
-    
+
     window.addEventListener('scroll', () => {
         if (window.scrollY > 50) {
             header.style.boxShadow = "0 2px 10px rgba(0,0,0,0.3)";
@@ -78,7 +100,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // --- Scroll Animations (Reveal on Scroll) ---
     const revealElements = document.querySelectorAll('.section-title, .about-content, .skills-category, .project-card, .contact-wrapper');
-    
+
     const revealObserver = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
             if (entry.isIntersecting) {
@@ -115,16 +137,16 @@ document.addEventListener('DOMContentLoaded', () => {
             // Simulate form submission
             const btn = contactForm.querySelector('button');
             const originalText = btn.innerText;
-            
+
             btn.innerText = 'Sending...';
             btn.disabled = true;
-            
+
             setTimeout(() => {
                 btn.innerText = 'Message Sent!';
                 btn.style.backgroundColor = '#20e3b2'; // Success Green
                 btn.style.borderColor = '#20e3b2';
                 btn.style.color = '#fff';
-                
+
                 setTimeout(() => {
                     contactForm.reset();
                     btn.innerText = originalText;
