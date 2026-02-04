@@ -135,6 +135,18 @@ img {
     color: var(--accent);
 }
 
+.nav {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+}
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
 .nav-list {
     display: flex;
     gap: 2rem;
@@ -145,30 +157,53 @@ img {
     background: none;
     border: none;
     color: var(--text-primary);
-    font-size: 1.2rem;
+    font-size: 1.25rem;
     cursor: pointer;
-    padding: 5px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
-    transition: transform 0.3s ease;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+[data-theme="light"] .theme-toggle {
+    background-color: rgba(0, 0, 0, 0.05);
 }
 
 .theme-toggle:hover {
-    transform: rotate(15deg) scale(1.1);
+    background-color: rgba(58, 134, 255, 0.1);
     color: var(--accent);
+    transform: translateY(-2px);
+}
+
+.theme-toggle i {
+    position: absolute;
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .fa-sun {
-    display: none;
+    opacity: 0;
+    transform: translateY(20px) rotate(90deg);
+}
+
+.fa-moon {
+    opacity: 1;
+    transform: translateY(0) rotate(0);
 }
 
 [data-theme="light"] .fa-sun {
-    display: block;
+    opacity: 1;
+    transform: translateY(0) rotate(0);
 }
 
 [data-theme="light"] .fa-moon {
-    display: none;
+    opacity: 0;
+    transform: translateY(-20px) rotate(-90deg);
 }
 
 .nav-link {
