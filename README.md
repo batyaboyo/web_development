@@ -1,7 +1,6 @@
-# Batya Boyo - Cybersecurity Portfolio
+#Cybersecurity Portfolio
 
-A professional, high-performance portfolio website for a Cybersecurity Specialist and Full-Stack Web Developer. Built with a "Hacker/Terminal" aesthetic, this site showcases technical expertise in SOC Analysis, DFIR, Red Teaming, and AI Security.
-
+A professional, high-performance portfolio website for a Cybersecurity Specialist and Full-Stack Web Developer. Built with a "Hacker/Terminal" aesthetic.
 ## 🚀 Features
 
 - **Terminal Aesthetic**: A custom, interactive CLI-inspired UI with a dedicated terminal section.
@@ -46,3 +45,4 @@ This project follows responsible disclosure practices. For security-related inqu
 
 ---
 **Batya Boyo** | [GitHub](https://github.com/batyaboyo) | [LinkedIn](https://www.linkedin.com/in/batyaboyo/)
+
