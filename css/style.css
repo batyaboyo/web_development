@@ -150,6 +150,12 @@ img {
   box-shadow: 0 4px 12px rgba(26, 35, 126, 0.2);
 }
 
+.btn-success {
+  background-color: var(--color-primary) !important;
+  color: var(--color-light) !important;
+  border-color: var(--color-primary) !important;
+}
+
 /* Header & Navigation */
 header {
   height: var(--header-height);
@@ -264,6 +270,14 @@ header .container {
   border: none;
   font-size: 1.5rem;
   color: var(--color-dark);
+}
+
+/* Focus outlines for keyboard accessibility */
+.hamburger:focus-visible,
+.back-to-top:focus-visible,
+.faq-question:focus-visible {
+  outline: 2px solid var(--color-navy);
+  outline-offset: 2px;
 }
 
 /* Hero Section */
@@ -687,6 +701,10 @@ footer {
   .hero-btns {
     flex-direction: column;
   }
+
+  .section {
+    padding: 3rem 0;
+  }
 }
 
 /* Pages Header */
@@ -709,7 +727,6 @@ footer {
   left: 0;
   width: 100%;
   height: 100%;
-  background-image: url('../assets/WhatsApp\\ Image\\ 2026-03-01\\ at\\ 22.15.22.jpeg');
   background-size: cover;
   background-position: center;
   opacity: 0.3;
@@ -823,8 +840,8 @@ textarea.form-control {
 /* Gallery */
 .gallery-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
 }
 
 .gallery-item {

@@ -32,6 +32,15 @@ document.addEventListener('DOMContentLoaded', () => {
       hamburger.setAttribute('aria-expanded', isActive);
       hamburger.innerHTML = isActive ? '&times;' : '&#9776;';
     });
+
+    // Close mobile nav when a link is clicked
+    navLinks.querySelectorAll('a:not(.btn)').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('active');
+        hamburger.setAttribute('aria-expanded', 'false');
+        hamburger.innerHTML = '&#9776;';
+      });
+    });
   }
 
   // Active Link Highlight
@@ -59,12 +68,10 @@ document.addEventListener('DOMContentLoaded', () => {
       if(entry.target.classList.contains('stat-item')) {
         const numberEl = entry.target.querySelector('.stat-number');
         if(numberEl && !numberEl.classList.contains('counted')) {
-          animateValue(numberEl, 0, parseInt(numberEl.getAttribute('data-target')), 2000);
-          numberEl.classList.add('counted');
-          
           const target = parseInt(numberEl.getAttribute('data-target'));
-          if(target > 100) numberEl.classList.add('plus');
-          if(target === 100) numberEl.classList.add('percent');
+          const suffix = numberEl.getAttribute('data-suffix') || '';
+          animateValue(numberEl, 0, target, 2000, suffix);
+          numberEl.classList.add('counted');
         }
       }
       
@@ -80,18 +87,18 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // Number Counter Animation Function
-  function animateValue(obj, start, end, duration) {
+  function animateValue(obj, start, end, duration, suffix) {
     let startTimestamp = null;
     const step = (timestamp) => {
       if (!startTimestamp) startTimestamp = timestamp;
       const progress = Math.min((timestamp - startTimestamp) / duration, 1);
       // easeOutQuart curve
       const easeProgress = 1 - Math.pow(1 - progress, 4);
-      obj.innerHTML = Math.floor(easeProgress * (end - start) + start);
+      obj.innerHTML = Math.floor(easeProgress * (end - start) + start) + suffix;
       if (progress < 1) {
         window.requestAnimationFrame(step);
       } else {
-        obj.innerHTML = end;
+        obj.innerHTML = end + suffix;
       }
     };
     window.requestAnimationFrame(step);
