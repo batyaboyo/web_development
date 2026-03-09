@@ -2,11 +2,11 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap');
 
 :root {
-  /* Brand Colors */
-  --color-primary: #457742; /* Green */
-  --color-primary-light: #5a9656;
-  --color-navy: #1a237e; /* Navy from brochure */
-  --color-red: #d32f2f; /* Red from brochure */
+  /* Brand Colors – from official logo & brochure */
+  --color-primary: #2e6b2f; /* Forest Green */
+  --color-primary-light: #3d8b3e;
+  --color-navy: #1b2060; /* Deep Navy */
+  --color-red: #c8232c; /* Crimson Red */
   --color-secondary: #a48365; /* Earth Tone 1 */
   --color-accent: #bc9f89; /* Earth Tone 2 */
   --color-dark: #111111;
@@ -312,6 +312,8 @@ header .container {
   background-size: cover;
   background-position: center;
   opacity: 0;
+  filter: blur(3px);
+  transform: scale(1.05);
   transition: opacity 1.5s ease-in-out;
 }
 
