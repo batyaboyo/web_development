@@ -49,10 +49,10 @@ document.addEventListener('DOMContentLoaded', () => {
             });
             dropdown.classList.toggle('show');
 
-            // Rotate arrow if present
+            // Toggle arrow rotation class
             const arrow = btn.querySelector('.catalyst-nav-arrow');
             if (arrow) {
-              arrow.style.transform = dropdown.classList.contains('show') ? 'rotate(180deg)' : '';
+              arrow.classList.toggle('rotated', dropdown.classList.contains('show'));
             }
           }
         }
