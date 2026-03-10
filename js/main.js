@@ -28,10 +28,19 @@ document.addEventListener('DOMContentLoaded', () => {
   const body = document.body;
 
   if (hamburger && navLinks) {
+    // Inject mobile-only DONATE & PROFILE buttons into navigation overlay
+    const mobileNavBtns = document.createElement('div');
+    mobileNavBtns.className = 'mobile-nav-btns';
+    mobileNavBtns.innerHTML = `
+      <a href="contact.html" class="btn mobile-nav-btn" style="background-color: #e8910c; color: white; display: block; text-align: center; padding: 10px; border-radius: 5px; font-weight: bold;">DONATE</a>
+      <a href="partners.html" class="btn mobile-nav-btn" style="background-color: var(--color-primary); color: white !important; display: block; margin-top: 10px; text-align: center; padding: 10px; border-radius: 5px; font-weight: bold;">PARTNER WITH US</a>
+    `;
+    navLinks.appendChild(mobileNavBtns);
+
     hamburger.addEventListener('click', () => {
       const isActive = navLinks.classList.toggle('active');
       hamburger.setAttribute('aria-expanded', isActive);
-      body.style.overflow = isActive ? 'hidden' : ''; // Prevent scroll when menu is open
+      body.style.overflow = isActive ? 'hidden' : '';
       hamburger.innerHTML = isActive ? '&times;' : '&#9776;';
     });
 
@@ -49,11 +58,8 @@ document.addEventListener('DOMContentLoaded', () => {
             });
             dropdown.classList.toggle('show');
 
-            // Toggle arrow rotation class
-            const arrow = btn.querySelector('.catalyst-nav-arrow');
-            if (arrow) {
-              arrow.classList.toggle('rotated', dropdown.classList.contains('show'));
-            }
+            // Toggle rotation class on the button itself (for the CSS pseudo-element)
+            btn.classList.toggle('rotated', dropdown.classList.contains('show'));
           }
         }
       });
