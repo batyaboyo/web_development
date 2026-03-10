@@ -1815,19 +1815,3 @@ textarea.form-control {
 .nav-dropdown:hover .nav-dropbtn {
   color: var(--color-navy);
 }
-/* Navbar Logo Animation */
-@keyframes logoPulse {
-    0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(var(--color-primary-rgb, 46, 204, 113), 0.7); }
-    50% { transform: scale(1.05); box-shadow: 0 0 0 10px rgba(var(--color-primary-rgb, 46, 204, 113), 0); }
-    100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(var(--color-primary-rgb, 46, 204, 113), 0); }
-}
-
-.nav-logo {
-    animation: logoPulse 2s infinite ease-in-out;
-    transition: transform 0.3s ease;
-}
-
-.nav-logo:hover {
-    transform: rotate(15deg) scale(1.1);
-    animation: none;
-}
