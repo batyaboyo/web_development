@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://women-of-tomorrow-organization.vercel.app/sitemap.xml
