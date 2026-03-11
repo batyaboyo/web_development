@@ -33,7 +33,7 @@ document.addEventListener('DOMContentLoaded', () => {
     mobileNavBtns.className = 'mobile-nav-btns';
     mobileNavBtns.innerHTML = `
       <a href="contact.html" class="btn mobile-nav-btn" style="background-color: #e8910c; color: white; display: block; text-align: center; padding: 10px; border-radius: 5px; font-weight: bold;">DONATE</a>
-      <a href="partners.html" class="btn mobile-nav-btn" style="background-color: var(--color-primary); color: white !important; display: block; margin-top: 10px; text-align: center; padding: 10px; border-radius: 5px; font-weight: bold;">PARTNER WITH US</a>
+      <a href="partners.html" class="btn mobile-nav-btn" style="background-color: var(--color-navy); color: white !important; display: block; margin-top: 10px; text-align: center; padding: 10px; border-radius: 5px; font-weight: bold;">PARTNER WITH US</a>
     `;
     navLinks.appendChild(mobileNavBtns);
 

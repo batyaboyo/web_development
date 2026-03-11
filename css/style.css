@@ -408,8 +408,6 @@ img {
 .nav-logo {
   height: clamp(40px, 5vw, 50px);
   width: auto;
-  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
-  transition: height 0.3s ease;
 }
 
 .logo-text {
@@ -752,6 +750,11 @@ img {
   margin-bottom: 1rem;
 }
 
+/* Footer Logo Context */
+footer .nav-logo {
+  height: 30px;
+}
+
 /* Footer */
 footer {
   background-color: var(--color-dark);
@@ -923,14 +926,15 @@ textarea.form-control {
 /* Program Cards */
 .program-card {
   background: var(--color-light);
-  border-radius: 16px; /* Smoother radius */
+  border-radius: 16px;
+  /* Smoother radius */
   overflow: hidden;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
   transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
   height: 100%;
   display: flex;
   flex-direction: column;
-  border: 1px solid rgba(0,0,0,0.03);
+  border: 1px solid rgba(0, 0, 0, 0.03);
 }
 
 .program-card:hover {
@@ -1202,7 +1206,8 @@ textarea.form-control {
 /* Catalyst Header — Single Source of Truth */
 .catalyst-header {
   background: #ffffff;
-  border-bottom: 3px solid #e8910c; /* Orange accent border from reference */
+  border-bottom: 3px solid #e8910c;
+  /* Orange accent border from reference */
   height: 85px;
   position: fixed;
   top: 0;
@@ -1236,7 +1241,8 @@ textarea.form-control {
 }
 
 .catalyst-nav a {
-  color: var(--color-navy) !important; /* Navy text from reference */
+  color: var(--color-navy) !important;
+  /* Navy text from reference */
   font-weight: 700;
   font-size: 0.85rem;
   letter-spacing: 0.5px;
@@ -1249,7 +1255,7 @@ textarea.form-control {
 }
 
 /* Premium hover underline — only on non-dropdown links */
-.catalyst-nav > a::after {
+.catalyst-nav>a::after {
   content: '';
   position: absolute;
   width: 0;
@@ -1260,8 +1266,8 @@ textarea.form-control {
   transition: width 0.3s ease;
 }
 
-.catalyst-nav > a:hover::after,
-.catalyst-nav > a.active::after {
+.catalyst-nav>a:hover::after,
+.catalyst-nav>a.active::after {
   width: 100%;
 }
 
@@ -1269,15 +1275,18 @@ textarea.form-control {
 .nav-dropdown .nav-dropbtn::after {
   content: '';
   display: inline-block;
-  width: 7px; /* Sightly larger */
+  width: 7px;
+  /* Sightly larger */
   height: 7px;
   border-right: 2px solid currentColor;
   border-bottom: 2px solid currentColor;
   transform: rotate(45deg);
-  margin-left: 10px; /* Better spacing */
+  margin-left: 10px;
+  /* Better spacing */
   margin-bottom: 3px;
   transition: all 0.3s ease;
-  opacity: 0.9; /* Stronger visibility */
+  opacity: 0.9;
+  /* Stronger visibility */
 }
 
 /* Rotate arrow on hover or when parent rotated class is applied via JS */
@@ -1301,7 +1310,8 @@ textarea.form-control {
 
 .catalyst-btn {
   padding: 0.55rem 1.6rem;
-  border-radius: 6px; /* Rounded rectangle from reference */
+  border-radius: 6px;
+  /* Rounded rectangle from reference */
   font-weight: 700;
   font-size: 0.8rem;
   text-transform: uppercase;
@@ -1321,8 +1331,21 @@ textarea.form-control {
   color: white;
 }
 
+.catalyst-partner {
+  background-color: var(--color-navy) !important;
+  color: white !important;
+  border: 2px solid var(--color-navy);
+}
+
+.catalyst-partner:hover {
+  background-color: var(--color-primary) !important;
+  border-color: var(--color-primary);
+  color: white !important;
+}
+
 .catalyst-profile {
-  background: #e8910c; /* Same orange as DONATE — matching reference */
+  background: #e8910c;
+  /* Same orange as DONATE — matching reference */
   color: white;
   border: 2px solid #e8910c;
 }
@@ -1362,14 +1385,14 @@ textarea.form-control {
   -webkit-backdrop-filter: blur(15px);
   border: 1px solid rgba(255, 255, 255, 0.2);
   border-radius: 24px;
-  padding: 3.5rem;
+  padding: 2rem;
   max-width: 700px;
   box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
 }
 
 .hero-glass-card h1 {
   font-family: 'Playfair Display', serif;
-  font-size: 3.8rem;
+  font-size: clamp(1.8rem, 5vw, 2.8rem);
   font-weight: 800;
   line-height: 1.1;
   color: white;
@@ -1378,7 +1401,7 @@ textarea.form-control {
 }
 
 .hero-glass-card p {
-  font-size: 1.25rem;
+  font-size: 1.1rem;
   color: rgba(255, 255, 255, 0.9);
   margin-bottom: 2.5rem;
   line-height: 1.6;
@@ -1405,10 +1428,10 @@ textarea.form-control {
 
 /* Scroll Indicator Animation */
 .scroll-anim-line {
-  width: 2px; 
-  height: 50px; 
-  background: linear-gradient(to bottom, rgba(255,255,255,0), rgba(255,255,255,1)); 
-  margin: 0 auto; 
+  width: 2px;
+  height: 50px;
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0), rgba(255, 255, 255, 1));
+  margin: 0 auto;
   animation: scrollAnim 2s ease-in-out infinite;
 }
 
@@ -1418,11 +1441,13 @@ textarea.form-control {
     opacity: 0;
     transform: translateY(0);
   }
+
   50% {
     height: 50px;
     opacity: 1;
     transform: translateY(0);
   }
+
   100% {
     height: 0;
     opacity: 0;
@@ -1548,7 +1573,8 @@ textarea.form-control {
     background: #ffffff;
     display: flex;
     flex-direction: column;
-    align-items: stretch; /* Full width items from reference */
+    align-items: stretch;
+    /* Full width items from reference */
     justify-content: flex-start;
     padding: 5rem 1.5rem 2rem;
     opacity: 0;
@@ -1579,13 +1605,33 @@ textarea.form-control {
   }
 
   /* Staggered entrance */
-  .nav-links.active .nav-dropdown:nth-child(1) { transition-delay: 0.05s; }
-  .nav-links.active .nav-dropdown:nth-child(2) { transition-delay: 0.1s; }
-  .nav-links.active .nav-dropdown:nth-child(3) { transition-delay: 0.15s; }
-  .nav-links.active .nav-dropdown:nth-child(4) { transition-delay: 0.2s; }
-  .nav-links.active .nav-dropdown:nth-child(5) { transition-delay: 0.25s; }
-  .nav-links.active .nav-dropdown:nth-child(6) { transition-delay: 0.3s; }
-  .nav-links.active .nav-dropdown:nth-child(7) { transition-delay: 0.35s; }
+  .nav-links.active .nav-dropdown:nth-child(1) {
+    transition-delay: 0.05s;
+  }
+
+  .nav-links.active .nav-dropdown:nth-child(2) {
+    transition-delay: 0.1s;
+  }
+
+  .nav-links.active .nav-dropdown:nth-child(3) {
+    transition-delay: 0.15s;
+  }
+
+  .nav-links.active .nav-dropdown:nth-child(4) {
+    transition-delay: 0.2s;
+  }
+
+  .nav-links.active .nav-dropdown:nth-child(5) {
+    transition-delay: 0.25s;
+  }
+
+  .nav-links.active .nav-dropdown:nth-child(6) {
+    transition-delay: 0.3s;
+  }
+
+  .nav-links.active .nav-dropdown:nth-child(7) {
+    transition-delay: 0.35s;
+  }
 
   /* Mobile nav items: full width, navy text, bottom border */
   .nav-links .nav-dropbtn {
@@ -1593,9 +1639,11 @@ textarea.form-control {
     padding: 1.1rem 0.5rem;
     font-size: 1rem;
     font-weight: 700;
-    color: var(--color-navy) !important; /* Navy from reference */
+    color: var(--color-navy) !important;
+    /* Navy from reference */
     display: flex;
-    justify-content: space-between; /* Arrow pushed to right */
+    justify-content: space-between;
+    /* Arrow pushed to right */
     align-items: center;
     border-bottom: 1px solid rgba(0, 0, 0, 0.08);
     text-transform: uppercase;
@@ -1646,7 +1694,8 @@ textarea.form-control {
     line-height: 1;
     padding: 0.3rem;
     margin-right: -0.3rem;
-    color: var(--color-navy) !important; /* Navy match */
+    color: var(--color-navy) !important;
+    /* Navy match */
     background: none;
     border: none;
     cursor: pointer;
@@ -1777,13 +1826,27 @@ textarea.form-control {
 }
 
 @keyframes navFadeIn {
-  from { opacity: 0; transform: translateY(10px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 @keyframes slideDownFade {
-  from { opacity: 0; transform: translateY(-8px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 
