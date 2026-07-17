@@ -1,0 +1,312 @@
+/* =========================================================================
+   TRADOUH - Visual Design System
+========================================================================= */
+
+:root {
+  /* Color Palette */
+  --bg-primary: #090a0f;    /* Deep Black */
+  --surface: #12131a;       /* Card/Panel surface */
+  --border-color: rgba(255, 255, 255, 0.08); /* 1px border */
+  
+  --action-cyan: #00f2ff;   /* Buy, Sweeps, Active State */
+  --alert-red: #ff3e3e;     /* Sell, Resistance */
+  --brand-purple: #7000ff;  /* AI Insight, Accent */
+  
+  --text-main: #e0e0e0;
+  --text-dim: #8b8f9e;
+  
+  /* Fonts */
+  --font-ui: 'Inter', sans-serif;
+  --font-data: 'JetBrains Mono', monospace;
+  
+  /* Layout */
+  --sidebar-w: 240px;
+  --header-h: 60px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-main);
+  font-family: var(--font-ui);
+  height: 100vh;
+  overflow: hidden; /* Single-page app */
+  display: flex;
+}
+
+/* Typography Utility */
+.data-font {
+  font-family: var(--font-data);
+}
+
+/* =========================================================================
+   LAYOUT COMPOSITION
+========================================================================= */
+
+.app-container {
+  display: flex;
+  width: 100vw;
+  height: 100vh;
+}
+
+/* =========================================================================
+   SIDEBAR
+========================================================================= */
+
+.sidebar {
+  width: var(--sidebar-w);
+  background-color: var(--surface);
+  border-right: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem 0;
+  z-index: 10;
+  /* Glassmorphism matching the requirement */
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.logo {
+  padding: 0 1.5rem 2rem 1.5rem;
+  border-bottom: 1px solid var(--border-color);
+  margin-bottom: 1rem;
+}
+
+.logo h1 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: white;
+  letter-spacing: -0.5px;
+  margin-bottom: 0.2rem;
+  background: linear-gradient(90deg, #fff, var(--action-cyan));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.tagline {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--text-dim);
+  opacity: 0.8;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.nav-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0 1rem;
+}
+
+.nav-item {
+  color: var(--text-dim);
+  text-decoration: none;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.nav-item:hover {
+  background-color: rgba(255, 255, 255, 0.05);
+  color: white;
+}
+
+.nav-item.active {
+  background-color: rgba(0, 242, 255, 0.1);
+  color: var(--action-cyan);
+  box-shadow: inset 3px 0 0 var(--action-cyan);
+}
+
+/* =========================================================================
+   MAIN CONTENT AREA
+========================================================================= */
+
+.main-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg-primary);
+  position: relative;
+}
+
+/* =========================================================================
+   HEADER
+========================================================================= */
+
+.header {
+  height: var(--header-h);
+  background-color: rgba(18, 19, 26, 0.7);
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 1.5rem;
+  z-index: 5;
+}
+
+.blur-effect {
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.active-pair {
+  display: flex;
+  align-items: center;
+}
+
+.pair-name {
+  font-family: var(--font-data);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: white;
+  letter-spacing: -0.5px;
+}
+
+.global-stats-ticker {
+  display: flex;
+  gap: 2rem;
+  align-items: center;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+}
+
+.stat .label {
+  font-size: 0.65rem;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  margin-bottom: 0.2rem;
+}
+
+.stat .value {
+  font-family: var(--font-data);
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: white;
+}
+
+.stat .value.positive {
+  color: var(--action-cyan);
+}
+
+.stat .value.negative {
+  color: var(--alert-red);
+}
+
+/* Search Dropdown */
+.search-container {
+  display: flex;
+  align-items: center;
+}
+
+.pair-selector {
+  background-color: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-color);
+  color: white;
+  font-family: var(--font-ui);
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  outline: none;
+  width: 180px;
+  transition: all 0.2s ease;
+}
+
+.pair-selector:focus {
+  border-color: var(--action-cyan);
+  box-shadow: 0 0 8px rgba(0, 242, 255, 0.2);
+}
+
+/* =========================================================================
+   CHART AREA
+========================================================================= */
+
+.dashboard-area {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 1rem;
+}
+
+.chart-panel {
+  flex: 1;
+  background-color: var(--surface);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: relative;
+}
+
+/* TIMEFRAME CONTROLLER */
+.timeframe-controller {
+  display: flex;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--border-color);
+  gap: 0.5rem;
+  background-color: rgba(18, 19, 26, 0.5);
+  /* Top-left position relative to chart panel */
+}
+
+.tf-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-dim);
+  font-family: var(--font-data);
+  font-size: 0.8rem;
+  font-weight: 500;
+  padding: 0.4rem 0.8rem;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.tf-btn:hover {
+  color: white;
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+.tf-btn.active {
+  color: var(--action-cyan);
+  background-color: rgba(0, 242, 255, 0.1);
+  box-shadow: 0 0 10px rgba(0, 242, 255, 0.4);
+}
+
+/* CHART WRAPPER */
+.chart-wrapper {
+  flex: 1;
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+#tvchart {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+}
+
+/* Overlay for Custom Rendering (FVG, Sessions) */
+#chart-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none; /* Let clicks pass through to the underlying chart */
+  z-index: 2; /* Sit neatly above the chart background, but under crosshairs ideally. With absolute positioning over a lightweight chart, it sits above everything. To sit *under* candles, we use native lightweight-charts plugins instead. */
+}
