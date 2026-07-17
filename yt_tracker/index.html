@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YT Channel Management Dashboard</title>
+    <meta name="description"
+        content="Dashboard for tracking YouTube channel metrics, ideas, and production schedules for Lets Pray & Bible Zone and Tozz Jerry.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;600;700&display=swap"
+        rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%236366f1%22/><path d=%22M35 30 L35 70 L75 50 Z%22 fill=%22white%22/></svg>">
+</head>
+
+<body class="dark-theme">
+    <header class="main-header">
+        <div class="header-content container">
+            <a href="#" id="logo-link" class="logo-link">
+                <h1>YT Tracker<span>Dashboard</span></h1>
+            </a>
+            <div class="global-stats" id="global-stats-summary">
+                <!-- Global stats injected by JS -->
+            </div>
+            <div class="header-actions">
+                <button id="theme-toggle" class="btn-icon" title="Toggle Theme">
+                    <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                    <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                </button>
+                <div id="sync-status" class="sync-status">Last synced: Never</div>
+                <button id="sync-youtube-btn" class="btn btn-primary btn-sm">Sync YouTube</button>
+                <button id="reset-data-btn" class="btn btn-outline btn-sm">Reset</button>
+            </div>
+        </div>
+    </header>
+
+    <nav class="main-nav">
+        <div class="container nav-container">
+            <button class="nav-btn active" data-tab="dashboard">Dashboard</button>
+            <button class="nav-btn" data-tab="lpbz">Lets Pray & Bible Zone</button>
+            <button class="nav-btn" data-tab="tj">Tozz Jerry</button>
+            <button class="nav-btn" data-tab="idea-bank">Idea Bank</button>
+            <button class="nav-btn" data-tab="schedule">Upload Schedule</button>
+            <button class="nav-btn" data-tab="calendar">Calendar</button>
+            <button class="nav-btn" data-tab="settings">Settings</button>
+        </div>
+    </nav>
+
+    <main class="container">
+        <!-- Dashboard View -->
+        <section id="tab-dashboard" class="tab-content active">
+            <div class="summary-section">
+                <h2>Overview</h2>
+                <div class="dashboard-grid">
+                    <div id="card-lpbz" class="channel-card lpbz-theme">
+                        <!-- Content injected by JS -->
+                    </div>
+                    <div id="card-tj" class="channel-card tj-theme">
+                        <!-- Content injected by JS -->
+                    </div>
+                </div>
+
+                <div class="chart-section card">
+                    <h3>Channel Comparison (Last 7 Videos)</h3>
+                    <div class="chart-container">
+                        <canvas id="comparison-chart"></canvas>
+                    </div>
+                </div>
+
+                <div class="idea-section card">
+                    <div class="flex-between">
+                        <h3>Idea Bank</h3>
+                        <button class="btn btn-sm btn-primary" id="add-idea-btn">+ New Idea</button>
+                    </div>
+                    <div id="idea-list" class="idea-grid">
+                        <!-- Ideas injected by JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Channel Management View (Shared structure, dynamic content) -->
+        <section id="tab-lpbz" class="tab-content channel-management lpbz-theme">
+            <div class="management-header">
+                <h2>Lets Pray and Bible Zone</h2>
+                <button class="btn btn-primary add-video-btn" data-channel="lpbz">+ Video Idea</button>
+            </div>
+
+            <div class="stats-row" id="lpbz-stats">
+                <!-- Stats injected by JS -->
+            </div>
+
+            <div class="chart-section card">
+                <h3>Views Trend</h3>
+                <div class="chart-container">
+                    <canvas id="lpbz-chart"></canvas>
+                </div>
+            </div>
+
+            <div class="chart-section card">
+                <h3>Subscriber Trend</h3>
+                <div class="chart-container">
+                    <canvas id="lpbz-subs-chart"></canvas>
+                </div>
+            </div>
+
+            <div class="production-section card">
+                <h3>In Production (Planned)</h3>
+                <div id="lpbz-production" class="production-list">
+                    <!-- Planned videos injected by JS -->
+                </div>
+            </div>
+
+            <div class="intelligence-section card">
+                <h3>Creator Intelligence</h3>
+                <div id="lpbz-intelligence" class="intelligence-grid">
+                    <!-- Intelligence injected by JS -->
+                </div>
+            </div>
+
+            <div class="strategy-section card lpbz-theme">
+                <div class="management-header">
+                    <h3>AI Content Strategist</h3>
+                    <span class="status-tag status-live">Active Analysis</span>
+                </div>
+                <div id="lpbz-strategy" class="strategy-content">
+                    <!-- Advice injected by JS -->
+                </div>
+            </div>
+
+            <div class="competitor-section card">
+                <div class="management-header">
+                    <h3>Competitor Watch</h3>
+                    <span class="status-tag status-planned">Benchmarking</span>
+                </div>
+                <p class="text-muted-desc">Top benchmark channels in the Christian & Bible
+                    Study niche to observe for inspiration and trends.</p>
+                <div id="lpbz-competitors" class="competitor-grid">
+                    <!-- Competitors injected by JS -->
+                </div>
+            </div>
+
+            <div class="management-grid">
+                <div class="history-section">
+                    <h3>Upload History</h3>
+                    <div class="table-container">
+                        <table id="lpbz-history">
+                            <thead>
+                                <tr>
+                                    <th>Thumb</th>
+                                    <th>Title</th>
+                                    <th>Date</th>
+                                    <th>Type</th>
+                                    <th>Views</th>
+                                    <th>Status</th>
+                                    <th>Likes</th>
+                                    <th>Comm</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Data injected by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="breakdown-section">
+                    <h3>Content Breakdown</h3>
+                    <div id="lpbz-breakdown" class="breakdown-chart">
+                        <!-- Breakdown injected by JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="tab-tj" class="tab-content channel-management tj-theme">
+            <div class="management-header">
+                <h2>Tozz Jerry</h2>
+                <button class="btn btn-primary add-video-btn" data-channel="tj">+ Video Idea</button>
+            </div>
+
+            <div class="stats-row" id="tj-stats">
+                <!-- Stats injected by JS -->
+            </div>
+
+            <div class="chart-section card">
+                <h3>Views Trend</h3>
+                <div class="chart-container">
+                    <canvas id="tj-chart"></canvas>
+                </div>
+            </div>
+
+            <div class="chart-section card">
+                <h3>Subscriber Trend</h3>
+                <div class="chart-container">
+                    <canvas id="tj-subs-chart"></canvas>
+                </div>
+            </div>
+
+            <div class="production-section card">
+                <h3>In Production (Planned)</h3>
+                <div id="tj-production" class="production-list">
+                    <!-- Planned videos injected by JS -->
+                </div>
+            </div>
+
+            <div class="intelligence-section card">
+                <h3>Creator Intelligence</h3>
+                <div id="tj-intelligence" class="intelligence-grid">
+                    <!-- Intelligence injected by JS -->
+                </div>
+            </div>
+
+            <div class="strategy-section card tj-theme">
+                <div class="management-header">
+                    <h3>AI Content Strategist</h3>
+                    <span class="status-tag status-live">Active Analysis</span>
+                </div>
+                <div id="tj-strategy" class="strategy-content">
+                    <!-- Advice injected by JS -->
+                </div>
+            </div>
+
+            <div class="competitor-section card">
+                <div class="management-header">
+                    <h3>Competitor Watch</h3>
+                    <span class="status-tag status-planned">Benchmarking</span>
+                </div>
+                <p class="text-muted-desc">Top benchmark channels for Tozz Jerry to
+                    observe for inspiration and trends.</p>
+                <div id="tj-competitors" class="competitor-grid">
+                    <!-- Competitors injected by JS -->
+                </div>
+            </div>
+
+            <div class="management-grid">
+                <div class="history-section">
+                    <h3>Upload History</h3>
+                    <div class="table-container">
+                        <table id="tj-history">
+                            <thead>
+                                <tr>
+                                    <th>Thumb</th>
+                                    <th>Title</th>
+                                    <th>Date</th>
+                                    <th>Type</th>
+                                    <th>Views</th>
+                                    <th>Status</th>
+                                    <th>Likes</th>
+                                    <th>Comm</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Data injected by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="breakdown-section">
+                    <h3>Content Breakdown</h3>
+                    <div id="tj-breakdown" class="breakdown-chart">
+                        <!-- Breakdown injected by JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Idea Bank View -->
+        <section id="tab-idea-bank" class="tab-content">
+            <div class="summary-section">
+                <div class="flex-between">
+                    <h2>Idea Bank</h2>
+                    <button class="btn btn-primary" id="add-idea-page-btn">+ New Idea</button>
+                </div>
+                <div id="full-idea-list" class="idea-grid">
+                    <!-- Full Idea List injected by JS -->
+                </div>
+
+                <!-- Inspiration Feed -->
+                <div class="inspiration-section inspiration-section-wrapper">
+                    <div class="flex-between">
+                        <h2>💡 Inspiration Feed</h2>
+                        <div class="flex-row-gap">
+                            <select id="inspiration-channel-filter" class="inspiration-filter" title="Filter by channel">
+                                <option value="all">All Channels</option>
+                                <option value="lpbz">Lets Pray & Bible Zone</option>
+                                <option value="tj">Tozz Jerry</option>
+                            </select>
+                            <label for="strict-prayer-mode" class="check-item strict-prayer-toggle">
+                                <input type="checkbox" id="strict-prayer-mode" checked>
+                                Strict Prayer Mode
+                            </label>
+                            <button id="fetch-fresh-ideas" class="btn btn-primary btn-sm">🔄 Fetch Fresh Ideas</button>
+                        </div>
+                    </div>
+                    <p class="inspiration-hint">
+                        Trending videos from competitor channels — click <strong>"Save as Idea"</strong> to add to your
+                        bank.
+                    </p>
+                    <div id="inspiration-feed" class="inspiration-grid">
+                        <!-- Inspiration cards injected by JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Schedule View -->
+        <section id="tab-schedule" class="tab-content">
+            <div class="summary-section">
+                <h2>Upload Schedule Heatmap</h2>
+                <div class="schedule-alerts" id="schedule-alerts">
+                    <!-- Conflict warnings injected by JS -->
+                </div>
+                <div class="schedule-heatmap card">
+                    <div class="heatmap-header">
+                        <h3>Weekly Upload Schedule</h3>
+                        <p class="heatmap-legend">Color intensity shows activity level. Green = optimal spread.</p>
+                    </div>
+                    <div id="schedule-grid" class="schedule-grid">
+                        <!-- Heatmap injected by JS -->
+                    </div>
+                </div>
+                <div class="schedule-details card">
+                    <h3>Channel Details</h3>
+                    <div id="channel-schedule-details">
+                        <!-- Channel schedule details injected by JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Settings View -->
+        <section id="tab-settings" class="tab-content">
+            <div class="settings-grid">
+                <div class="settings-card card">
+                    <h3>API Configuration</h3>
+                    <p class="settings-hint">
+                        Add multiple API keys to increase your daily quota limits. The dashboard will automatically
+                        rotate between them.
+                    </p>
+                    <div id="api-keys-list" class="api-keys-list">
+                        <!-- API keys injected by JS -->
+                    </div>
+                    <div class="form-group form-group-separator">
+                        <label for="new-api-key">Add New API Key</label>
+                        <div class="api-key-input-row">
+                            <input type="password" id="new-api-key" placeholder="Enter API Key">
+                            <button id="add-api-key-btn" class="btn btn-primary btn-sm">Add Key</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="settings-card card">
+                    <h3>Channel Management</h3>
+                    <div id="settings-channels-list">
+                        <!-- Dynamic channel settings -->
+                    </div>
+                </div>
+
+                <div class="settings-card card">
+                    <h3>Preferences</h3>
+                    <div class="form-group">
+                        <label for="timezone-select">Upload Time Timezone</label>
+                        <select id="timezone-select" class="form-control">
+                            <option value="UTC">UTC (Coordinated Universal Time)</option>
+                            <option value="EAT">EAT (East Africa Time, UTC+3)</option>
+                            <option value="EST">EST (Eastern Standard Time, UTC-5)</option>
+                            <option value="CST">CST (Central Standard Time, UTC-6)</option>
+                            <option value="PST">PST (Pacific Standard Time, UTC-8)</option>
+                            <option value="GMT">GMT (Greenwich Mean Time, UTC+0)</option>
+                            <option value="CET">CET (Central European Time, UTC+1)</option>
+                            <option value="IST">IST (India Standard Time, UTC+5:30)</option>
+                            <option value="JST">JST (Japan Standard Time, UTC+9)</option>
+                            <option value="AEST">AEST (Australian Eastern Standard Time, UTC+10)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="settings-card card">
+                    <h3>Data Portability</h3>
+                    <p class="settings-hint">Backup your dashboard
+                        data or restore it from a file.</p>
+                    <div class="form-actions form-actions-left">
+                        <button id="export-data-btn" class="btn btn-outline btn-sm">Export Data (JSON)</button>
+                        <button id="import-data-btn" class="btn btn-outline btn-sm">Import Data</button>
+                        <input type="file" id="import-file-input" class="hidden-input" accept=".json" title="Import data file" aria-label="Import data file">
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Calendar View -->
+        <section id="tab-calendar" class="tab-content">
+            <div class="summary-section">
+                <div class="flex-between">
+                    <h2>Content Calendar</h2>
+                    <div class="flex-row-gap">
+                        <button id="prev-month" class="btn btn-outline btn-sm">&lt;</button>
+                        <h3 id="calendar-month-year" class="calendar-month-title"></h3>
+                        <button id="next-month" class="btn btn-outline btn-sm">&gt;</button>
+                    </div>
+                </div>
+                <div id="calendar-grid" class="calendar-grid">
+                    <!-- Calendar days injected by JS -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p>YT Tracker Dashboard &copy; 2026</p>
+    </footer>
+
+    <!-- Channel Picker for New Ideas -->
+    <div id="channel-picker" class="modal">
+        <div class="channel-picker-content">
+            <h3>Which channel is this idea for?</h3>
+            <div class="channel-picker-options">
+                <button class="channel-pick-btn lpbz-pick" data-channel="lpbz">
+                    <span class="channel-pick-icon">🙏</span>
+                    <span>Lets Pray & Bible Zone</span>
+                </button>
+                <button class="channel-pick-btn tj-pick" data-channel="tj">
+                    <span class="channel-pick-icon">🎮</span>
+                    <span>Tozz Jerry</span>
+                </button>
+            </div>
+            <button class="btn btn-outline btn-sm cancel-btn-full" id="cancel-channel-pick">Cancel</button>
+        </div>
+    </div>
+
+    <!-- Modal for Adding/Editing Video -->
+    <div id="video-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modal-title">Video Idea</h2>
+                <button type="button" class="btn-icon close-modal close-modal-btn" title="Close modal">
+                    <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="video-form">
+                    <input type="hidden" id="video-id">
+                    <input type="hidden" id="video-channel">
+                    <input type="hidden" id="original-idea-id">
+
+                    <div class="form-group-grid">
+                        <div class="form-group">
+                            <label for="v-title">Video Title</label>
+                            <input type="text" id="v-title" required placeholder="e.g., Sunday Prayer #42">
+                        </div>
+                        <div class="form-group">
+                            <label for="v-date">Upload Date</label>
+                            <input type="date" id="v-date" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="v-series">Series Tag</label>
+                            <input type="text" id="v-series" placeholder="e.g., Ancient Lagos">
+                        </div>
+                    </div>
+
+                    <div class="form-group-grid">
+                        <div class="form-group">
+                            <label for="v-type">Video Type</label>
+                            <select id="v-type" required></select>
+                        </div>
+                        <div class="form-group">
+                            <label for="v-status">Status</label>
+                            <select id="v-status" required>
+                                <option value="Live">Live</option>
+                                <option value="Planned">Planned</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group workflow-group-hidden" id="workflow-group">
+                        <label>Production Stage</label>
+                        <div class="workflow-stages">
+                            <input type="radio" name="w-stage" id="ws-idea" value="Idea" checked>
+                            <label for="ws-idea">Idea</label>
+
+                            <input type="radio" name="w-stage" id="ws-script" value="Scripting">
+                            <label for="ws-script">Script</label>
+
+                            <input type="radio" name="w-stage" id="ws-film" value="Filming">
+                            <label for="ws-film">Film</label>
+
+                            <input type="radio" name="w-stage" id="ws-edit" value="Editing">
+                            <label for="ws-edit">Edit</label>
+
+                            <input type="radio" name="w-stage" id="ws-ready" value="Ready">
+                            <label for="ws-ready">Ready</label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="v-views">View Count</label>
+                        <input type="number" id="v-views" required min="0" value="0">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Pre-Upload Checklist</label>
+                        <div class="checklist-grid">
+                            <label class="check-item"><input type="checkbox" id="check-seo"> SEO Tags</label>
+                            <label class="check-item"><input type="checkbox" id="check-thumb"> Thumbnail</label>
+                            <label class="check-item"><input type="checkbox" id="check-playlist"> Playlist</label>
+                            <label class="check-item"><input type="checkbox" id="check-desc"> Description</label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Content Strategy</label>
+                        <div class="strategy-grid">
+                            <div class="strategy-field">
+                                <label for="v-hook" class="strategy-field-label">The Hook (First 3s)</label>
+                                <input type="text" id="v-hook" placeholder="Catch attention...">
+                            </div>
+                            <div class="strategy-field">
+                                <label for="v-value" class="strategy-field-label">Value Prop</label>
+                                <input type="text" id="v-value" placeholder="Why watch?">
+                            </div>
+                            <div class="strategy-field">
+                                <label for="v-cta" class="strategy-field-label">CTA</label>
+                                <input type="text" id="v-cta" placeholder="What to do?">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="v-notes">Script / Notes</label>
+                        <textarea id="v-notes" rows="6"
+                            placeholder="Draft your script or main points here..."></textarea>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-outline close-modal">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Save Video</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="schedule-functions.js"></script>
+</body>
+
+</html>
